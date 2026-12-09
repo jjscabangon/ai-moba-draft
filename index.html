@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>AETHER Hub — ai.saan.app</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b33;
+      --panel-2: #192444;
+      --border: #283763;
+      --text: #eef3ff;
+      --muted: #95a5c6;
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, 0.14);
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    .powered-by, .app-footer { color: var(--muted); font-size: 0.82rem; }
+    .powered-by a, .app-footer a, .route-card a { color: var(--accent); text-decoration: none; font-weight: 700; }
+    .powered-by a:hover, .app-footer a:hover { text-decoration: underline; }
+
+    main {
+      flex: 1;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 24px;
+    }
+    .hero-sub { color: var(--muted); margin: 6px 0 24px; }
+    .fork-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .route-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .route-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .route-path { font-size: 0.8rem; color: var(--gold); font-weight: 700; }
+    .route-card h2 { margin: 4px 0 8px; font-size: 1.1rem; }
+    .route-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .btn-go {
+      display: inline-block;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .redirect-bar {
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 7px 12px;
+      font-weight: 600;
+    }
+    .app-footer {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto 24px;
+      padding: 14px 24px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ai.saan.app — Tool Fork &amp; Launcher</h1>
+    <span class="powered-by">Powered by <a href="https://saan.app" target="_blank" rel="noopener noreferrer">Saan.App</a></span>
+  </header>
+
+  <main>
+    <p class="hero-sub">Choose a sub-tool below or enable automatic forwarding to your default workspace.</p>
+
+    <div class="fork-grid">
+      <div class="route-card">
+        <div>
+          <div class="route-path">/moba</div>
+          <h2>AETHER Draft &amp; Teamfight Analyzer</h2>
+          <p>HoK &amp; MLBB quick draft search, counter-pick suggestions, and teamfight gameplan.</p>
+        </div>
+        <a class="btn-go" href="./moba/" onclick="cancelAutoRedirect()">Open /moba →</a>
+      </div>
+
+      <div class="route-card">
+        <div>
+          <div class="route-path">/tool2</div>
+          <h2>Tool 2 (Coming Soon)</h2>
+          <p>Reserved sub-page slot under <code>ai.saan.app/tool2/</code>.</p>
+        </div>
+        <a class="btn-go" href="./tool2/" onclick="cancelAutoRedirect()">Open /tool2 →</a>
+      </div>
+
+      <div class="route-card">
+        <div>
+          <div class="route-path">/tool3</div>
+          <h2>Tool 3 (Coming Soon)</h2>
+          <p>Reserved sub-page slot under <code>ai.saan.app/tool3/</code>.</p>
+        </div>
+        <a class="btn-go" href="./tool3/" onclick="cancelAutoRedirect()">Open /tool3 →</a>
+      </div>
+    </div>
+
+    <div class="redirect-bar">
+      <span id="redirect-status">Auto-redirect to <strong>/moba</strong>: <strong>OFF</strong> (click a card above to enter)</span>
+      <div>
+        <button type="button" onclick="toggleAutoRedirect()">Toggle Auto-Redirect (/moba)</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <span>Powered by <a href="https://saan.app" target="_blank" rel="noopener noreferrer">Saan.App</a></span>
+    <span>ai.saan.app • Multi-Tool Suite</span>
+  </footer>
+
+  <script>
+    const AUTO_REDIRECT_KEY = 'saan_hub_auto_moba_v1';
+    let redirectTimer = null;
+
+    function isAutoRedirectEnabled() {
+      return localStorage.getItem(AUTO_REDIRECT_KEY) === 'true';
+    }
+
+    function cancelAutoRedirect() {
+      if (redirectTimer) {
+        clearTimeout(redirectTimer);
+        redirectTimer = null;
+      }
+    }
+
+    function updateStatusUI(secondsLeft) {
+      const el = document.getElementById('redirect-status');
+      if (!isAutoRedirectEnabled()) {
+        el.innerHTML = 'Auto-redirect to <strong>/moba</strong>: <strong>OFF</strong>';
+        return;
+      }
+      el.innerHTML = `Auto-redirecting to <strong>/moba</strong> in <strong>${secondsLeft}s</strong>...`;
+    }
+
+    function toggleAutoRedirect() {
+      const next = !isAutoRedirectEnabled();
+      localStorage.setItem(AUTO_REDIRECT_KEY, String(next));
+      cancelAutoRedirect();
+      if (next) {
+        startCountdown(3);
+      } else {
+        updateStatusUI(0);
+      }
+    }
+
+    function startCountdown(sec) {
+      updateStatusUI(sec);
+      if (sec <= 0) {
+        window.location.replace('./moba/');
+        return;
+      }
+      redirectTimer = setTimeout(() => startCountdown(sec - 1), 1000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (isAutoRedirectEnabled()) {
+        startCountdown(3);
+      } else {
+        updateStatusUI(0);
+      }
+    });
+  </script>
+</body>
+</html>

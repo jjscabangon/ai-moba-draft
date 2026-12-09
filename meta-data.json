@@ -1,0 +1,21 @@
+{
+  "version": "2026.12-patch1",
+  "updatedAt": "2026-12-09T00:00:00Z",
+  "notes": "December 2026 HoK & MLBB meta update feed",
+  "overrides": {
+    "hok": {
+      "tierUpdates": {
+        "Dunshan": "S+",
+        "Ao'yin": "S+"
+      },
+      "extraHeroes": []
+    },
+    "mlbb": {
+      "tierUpdates": {
+        "Hirara": "S+",
+        "Kalea": "S+"
+      },
+      "extraHeroes": []
+    }
+  }
+}

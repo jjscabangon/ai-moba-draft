@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aether-tactics-cache-v4';
+const CACHE_NAME = 'ai-saan-app-cache-v1';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -18,13 +18,15 @@ self.addEventListener('activate', (event) => {
       Promise.all(
         keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+
   const url = new URL(event.request.url);
+  const isSameOrigin = url.origin === self.location.origin;
 
   // Always prefer fresh network response for meta-data.json updates
   if (url.pathname.endsWith('/meta-data.json')) {
@@ -34,12 +36,28 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for core app shell so offline launch is instant
+  // Network-first for HTML / page navigations so updated headers (like /chrono) load promptly
+  if (isSameOrigin && (event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html'))) {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Cache-first for static assets so offline launch is instant
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((response) => {
-        if (response && response.status === 200 && event.request.method === 'GET') {
+        if (response && response.status === 200 && isSameOrigin) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }

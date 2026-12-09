@@ -1,0 +1,12 @@
+{
+  "name": "AETHER Tactics — HoK & MLBB Draft Analyzer",
+  "short_name": "AETHER Draft",
+  "description": "Offline-first MOBA draft and teamfight analyzer for Honor of Kings and Mobile Legends: Bang Bang.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "orientation": "any",
+  "icons": []
+}

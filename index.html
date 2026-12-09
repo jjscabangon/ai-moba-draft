@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>AETHER Tactics — HoK & MLBB Draft + Teamfight Analyzer</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b33;
+      --panel-2: #192444;
+      --border: #283763;
+      --text: #eef3ff;
+      --muted: #95a5c6;
+      --ally: #22d3ee;
+      --ally-soft: rgba(34, 211, 238, 0.14);
+      --enemy: #fb7185;
+      --enemy-soft: rgba(251, 113, 133, 0.14);
+      --gold: #fbbf24;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.4px; }
+    .brand p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select, input {
+      font: inherit;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    button { cursor: pointer; font-weight: 600; transition: 0.15s ease; }
+    button:hover { border-color: var(--ally); }
+    button.active-game { background: var(--ally-soft); border-color: var(--ally); color: var(--ally); }
+    button.btn-ally { background: var(--ally-soft); border-color: var(--ally); color: var(--ally); }
+    button.btn-enemy { background: var(--enemy-soft); border-color: var(--enemy); color: var(--enemy); }
+    #meta-sync-status { font-size: 0.78rem; color: var(--ok); padding: 0 6px; }
+
+    main { max-width: 1280px; margin: 0 auto; padding: 18px 20px 48px; display: grid; gap: 18px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1rem; }
+
+    .quick-search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .quick-search-row input { flex: 1; }
+    .search-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+    .hero-pick-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hero-pick-item.picked { opacity: 0.5; }
+    .hero-meta { display: flex; justify-content: space-between; font-size: 0.85rem; }
+    .tier-badge { color: var(--gold); font-weight: 700; }
+    .pick-actions { display: flex; gap: 6px; align-items: center; }
+    .pick-actions select { padding: 5px 6px; font-size: 0.78rem; }
+    .pick-actions button { padding: 5px 8px; font-size: 0.78rem; flex: 1; }
+
+    .draft-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .slot-row {
+      display: grid;
+      grid-template-columns: 92px 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .slot-row.ally-border { border-left: 3px solid var(--ally); }
+    .slot-row.enemy-border { border-left: 3px solid var(--enemy); }
+    .lane-tag { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .you-btn { padding: 4px 8px; font-size: 0.72rem; }
+    .you-btn.is-you { background: rgba(251, 191, 36, 0.2); border-color: var(--gold); color: var(--gold); }
+    .clear-btn { padding: 4px 8px; font-size: 0.75rem; }
+
+    .analysis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin: 2px 4px 2px 0;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    .pill.ally { border-color: var(--ally); color: var(--ally); }
+    .pill.enemy { border-color: var(--enemy); color: var(--enemy); }
+    ul.strategy-list { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
+    ul.strategy-list li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>AETHER Tactics — Draft &amp; Teamfight Analyzer</h1>
+      <p id="game-subtitle">Honor of Kings (HoK) &amp; Mobile Legends: Bang Bang (MLBB) • Offline-First PWA</p>
+    </div>
+    <div class="controls">
+      <button id="btn-game-hok" type="button" class="active-game" onclick="setGame('hok')">HoK</button>
+      <button id="btn-game-mlbb" type="button" onclick="setGame('mlbb')">MLBB</button>
+      <button type="button" onclick="loadSampleDraft()">Load Sample Draft</button>
+      <button type="button" onclick="clearDraft()">Reset Draft</button>
+      <button id="btn-sync-meta" type="button" onclick="syncMetaFromGitHub()">↻ Check for Meta Updates</button>
+      <span id="meta-sync-status">Offline Ready (Built-in Meta)</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Quick Rank Draft Search (Press / or Ctrl+K)</h2>
+      <div class="quick-search-row">
+        <input id="quick-search-input" type="text" placeholder="Type hero name or role (e.g., Dunshan, Hirara, Roam, Gold)..." oninput="renderQuickSearch()" onkeydown="handleSearchKeydown(event)" />
+        <button type="button" onclick="clearQuickSearch()">Clear</button>
+      </div>
+      <div id="quick-search-results" class="search-results"></div>
+    </section>
+
+    <section class="draft-grid">
+      <div class="card">
+        <h2 style="color: var(--ally);">Ally Squad (Mark ★ YOU on your role)</h2>
+        <div id="ally-slots"></div>
+      </div>
+      <div class="card">
+        <h2 style="color: var(--enemy);">Enemy Squad</h2>
+        <div id="enemy-slots"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Pick Recommendation &amp; Teamfight Strategy</h2>
+      <div id="strategy-output" class="analysis-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const LANES = {
+      hok: ['Clash', 'Jungle', 'Mid', 'Farm', 'Roam'],
+      mlbb: ['EXP', 'Jungle', 'Mid', 'Gold', 'Roam']
+    };
+
+    const ROSTERS = {
+      hok: [
+        { name: 'Dunshan', lane: 'Clash', tier: 'S+', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
+        { name: 'Wang Wei', lane: 'Mid', tier: 'S', tags: ['Burst', 'Poke'], damage: 'Magic' },
+        { name: 'Flowborn (Tank)', lane: 'Roam', tier: 'S', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Flowborn (Marksman)', lane: 'Farm', tier: 'S', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Flowborn (Mage)', lane: 'Mid', tier: 'S', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Devara', lane: 'Clash', tier: 'A', tags: ['Frontline', 'Sustained DPS'], damage: 'Physical' },
+        { name: 'Yango', lane: 'Jungle', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Haya', lane: 'Roam', tier: 'A', tags: ['CC', 'Mobility'], damage: 'Magic' },
+        { name: 'Chicha', lane: 'Farm', tier: 'S', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
+        { name: 'Lapulapu', lane: 'Clash', tier: 'A', tags: ['Frontline', 'Burst', 'CC'], damage: 'Physical' },
+        { name: 'Garuda', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Umbrosa', lane: 'Clash', tier: 'A', tags: ['Frontline', 'CC'], damage: 'Magic' },
+        { name: "Ao'yin", lane: 'Farm', tier: 'S+', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
+        { name: 'Dyadia', lane: 'Roam', tier: 'S', tags: ['CC', 'Engage'], damage: 'Magic' },
+        { name: 'Augran', lane: 'Jungle', tier: 'S+', tags: ['Frontline', 'Sustained DPS'], damage: 'Physical' },
+        { name: 'Heino', lane: 'Mid', tier: 'A', tags: ['Burst', 'Sustained DPS'], damage: 'Magic' },
+        { name: 'Dolia', lane: 'Roam', tier: 'S', tags: ['CC', 'Engage'], damage: 'Magic' },
+        { name: 'Zuka', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Florentino', lane: 'Clash', tier: 'S', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Annette', lane: 'Roam', tier: 'A', tags: ['CC', 'Frontline'], damage: 'Magic' }
+      ],
+      mlbb: [
+        { name: 'Hirara', lane: 'EXP', tier: 'S+', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Marcel', lane: 'Roam', tier: 'S', tags: ['CC', 'Frontline'], damage: 'Magic' },
+        { name: 'Sora', lane: 'Jungle', tier: 'S+', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Obsidia', lane: 'Gold', tier: 'S', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
+        { name: 'Zetian', lane: 'Mid', tier: 'S', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Kalea', lane: 'Roam', tier: 'S+', tags: ['Engage', 'CC', 'Frontline'], damage: 'Physical' },
+        { name: 'Lukas', lane: 'EXP', tier: 'S', tags: ['Frontline', 'Sustained DPS', 'CC'], damage: 'Physical' },
+        { name: 'Suyou', lane: 'Jungle', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Zhuxin', lane: 'Mid', tier: 'S+', tags: ['CC', 'Sustained DPS'], damage: 'Magic' },
+        { name: 'Chip', lane: 'Roam', tier: 'S', tags: ['Engage', 'CC', 'Mobility'], damage: 'Magic' },
+        { name: 'Joy', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Magic' },
+        { name: 'Mathilda', lane: 'Roam', tier: 'A', tags: ['Engage', 'Mobility'], damage: 'Magic' },
+        { name: 'Valentina', lane: 'Mid', tier: 'A', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Terizla', lane: 'EXP', tier: 'A', tags: ['Frontline', 'CC'], damage: 'Physical' },
+        { name: 'Beatrix', lane: 'Gold', tier: 'A', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
+        { name: 'Fanny', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Tigreal', lane: 'Roam', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Xavier', lane: 'Mid', tier: 'A', tags: ['CC', 'Sustained DPS'], damage: 'Magic' },
+        { name: 'Ruby', lane: 'EXP', tier: 'S', tags: ['Frontline', 'CC'], damage: 'Physical' },
+        { name: 'Harith', lane: 'Gold', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Magic' }
+      ]
+    };
+
+    const META_STORAGE_KEY = 'aether_tactics_meta_v1';
+    const DRAFT_STORAGE_KEY = 'aether_tactics_draft_v1';
+    const REMOTE_META_URL = './meta-data.json';
+
+    let state = {
+      game: 'hok',
+      ally: [null, null, null, null, null],
+      enemy: [null, null, null, null, null],
+      youIndex: 0
+    };
+
+    function saveDraftState() {
+      try {
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save draft state:', e);
+      }
+    }
+
+    function loadDraftState() {
+      try {
+        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.ally) && Array.isArray(parsed.enemy)) {
+            state = { ...state, ...parsed };
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load draft state:', e);
+      }
+    }
+
+    function setGame(gameKey) {
+      state.game = gameKey;
+      document.getElementById('btn-game-hok').classList.toggle('active-game', gameKey === 'hok');
+      document.getElementById('btn-game-mlbb').classList.toggle('active-game', gameKey === 'mlbb');
+      document.getElementById('game-subtitle').textContent =
+        gameKey === 'hok'
+          ? 'Honor of Kings (HoK) • Clash / Jungle / Mid / Farm / Roam • Offline-First PWA'
+          : 'Mobile Legends: Bang Bang (MLBB) • EXP / Jungle / Mid / Gold / Roam • Offline-First PWA';
+      saveDraftState();
+      renderAll();
+    }
+
+    function getPickedNames() {
+      const set = new Set();
+      [...state.ally, ...state.enemy].forEach((h) => {
+        if (h) set.add(h.name.toLowerCase());
+      });
+      return set;
+    }
+
+    function assignHero(side, slotIndex, heroName) {
+      const roster = ROSTERS[state.game];
+      const hero = roster.find((h) => h.name === heroName) || null;
+      if (hero && getPickedNames().has(hero.name.toLowerCase())) {
+        const alreadyInSide = state[side][slotIndex] && state[side][slotIndex].name === hero.name;
+        if (!alreadyInSide) return;
+      }
+      state[side][slotIndex] = hero;
+      saveDraftState();
+      renderAll();
+    }
+
+    function clearSlot(side, slotIndex) {
+      state[side][slotIndex] = null;
+      saveDraftState();
+      renderAll();
+    }
+
+    function setYouSlot(idx) {
+      state.youIndex = idx;
+      saveDraftState();
+      renderAll();
+    }
+
+    function clearDraft() {
+      state.ally = [null, null, null, null, null];
+      state.enemy = [null, null, null, null, null];
+      saveDraftState();
+      renderAll();
+    }
+
+    function loadSampleDraft() {
+      const roster = ROSTERS[state.game];
+      const find = (name) => roster.find((h) => h.name === name) || roster[0];
+      if (state.game === 'hok') {
+        state.ally = [find('Dunshan'), find('Yango'), find('Wang Wei'), find('Chicha'), null];
+        state.enemy = [find('Florentino'), find('Augran'), find('Heino'), find("Ao'yin"), find('Dyadia')];
+        state.youIndex = 4;
+      } else {
+        state.ally = [find('Hirara'), find('Sora'), find('Zetian'), find('Obsidia'), null];
+        state.enemy = [find('Lukas'), find('Suyou'), find('Zhuxin'), find('Harith'), find('Chip')];
+        state.youIndex = 4;
+      }
+      saveDraftState();
+      renderAll();
+    }
+
+    function renderDraftBoard() {
+      const lanes = LANES[state.game];
+      const roster = ROSTERS[state.game];
+      const picked = getPickedNames();
+
+      ['ally', 'enemy'].forEach((side) => {
+        const container = document.getElementById(`${side}-slots`);
+        container.innerHTML = '';
+
+        lanes.forEach((laneName, idx) => {
+          const currentHero = state[side][idx];
+          const row = document.createElement('div');
+          row.className = `slot-row ${side}-border`;
+
+          const laneLabel = document.createElement('div');
+          laneLabel.className = 'lane-tag';
+          laneLabel.textContent = laneName;
+
+          const select = document.createElement('select');
+          const emptyOpt = document.createElement('option');
+          emptyOpt.value = '';
+          emptyOpt.textContent = `-- Select ${laneName} Hero --`;
+          select.appendChild(emptyOpt);
+
+          roster.forEach((h) => {
+            const opt = document.createElement('option');
+            opt.value = h.name;
+            const isPickedElsewhere = picked.has(h.name.toLowerCase()) && (!currentHero || currentHero.name !== h.name);
+            opt.textContent = `${h.name} (${h.tier} • ${h.lane})${isPickedElsewhere ? ' [Picked]' : ''}`;
+            opt.disabled = isPickedElsewhere;
+            if (currentHero && currentHero.name === h.name) opt.selected = true;
+            select.appendChild(opt);
+          });
+          select.onchange = (e) => assignHero(side, idx, e.target.value);
+
+          row.appendChild(laneLabel);
+          row.appendChild(select);
+
+          if (side === 'ally') {
+            const youBtn = document.createElement('button');
+            youBtn.type = 'button';
+            youBtn.className = `you-btn ${state.youIndex === idx ? 'is-you' : ''}`;
+            youBtn.textContent = state.youIndex === idx ? '★ YOU' : 'YOU';
+            youBtn.onclick = () => setYouSlot(idx);
+            row.appendChild(youBtn);
+          }
+
+          const clearBtn = document.createElement('button');
+          clearBtn.type = 'button';
+          clearBtn.className = 'clear-btn';
+          clearBtn.textContent = '×';
+          clearBtn.onclick = () => clearSlot(side, idx);
+          row.appendChild(clearBtn);
+
+          container.appendChild(row);
+        });
+      });
+    }
+
+    function findBestOpenSlot(side, preferredLane) {
+      const lanes = LANES[state.game];
+      const preferredIdx = lanes.findIndex((l) => l.toLowerCase() === (preferredLane || '').toLowerCase());
+      if (preferredIdx !== -1 && !state[side][preferredIdx]) return preferredIdx;
+      const firstOpen = state[side].findIndex((slot) => slot === null);
+      return firstOpen !== -1 ? firstOpen : 0;
+    }
+
+    function quickAssign(side, heroName, chosenLaneIdx) {
+      assignHero(side, chosenLaneIdx, heroName);
+      clearQuickSearch();
+    }
+
+    function clearQuickSearch() {
+      const input = document.getElementById('quick-search-input');
+      input.value = '';
+      input.focus();
+      renderQuickSearch();
+    }
+
+    function renderQuickSearch() {
+      const q = (document.getElementById('quick-search-input').value || '').trim().toLowerCase();
+      const roster = ROSTERS[state.game];
+      const lanes = LANES[state.game];
+      const picked = getPickedNames();
+      const resultsEl = document.getElementById('quick-search-results');
+
+      const matches = roster
+        .filter((h) => !q || h.name.toLowerCase().includes(q) || h.lane.toLowerCase().includes(q) || h.tags.some((t) => t.toLowerCase().includes(q)))
+        .slice(0, 8);
+
+      resultsEl.innerHTML = '';
+      matches.forEach((hero) => {
+        const isPicked = picked.has(hero.name.toLowerCase());
+        const defaultAllySlot = findBestOpenSlot('ally', hero.lane);
+
+        const card = document.createElement('div');
+        card.className = `hero-pick-item ${isPicked ? 'picked' : ''}`;
+
+        const meta = document.createElement('div');
+        meta.className = 'hero-meta';
+        meta.innerHTML = `<span><strong>${hero.name}</strong> <small style="color:var(--muted)">(${hero.lane})</small></span><span class="tier-badge">${isPicked ? 'PICKED' : hero.tier}</span>`;
+
+        const actions = document.createElement('div');
+        actions.className = 'pick-actions';
+
+        const laneSelect = document.createElement('select');
+        lanes.forEach((ln, i) => {
+          const o = document.createElement('option');
+          o.value = String(i);
+          o.textContent = ln;
+          if (i === defaultAllySlot) o.selected = true;
+          laneSelect.appendChild(o);
+        });
+
+        const allyBtn = document.createElement('button');
+        allyBtn.type = 'button';
+        allyBtn.className = 'btn-ally';
+        allyBtn.textContent = '+ ALLY';
+        allyBtn.disabled = isPicked;
+        allyBtn.onclick = () => quickAssign('ally', hero.name, Number(laneSelect.value));
+
+        const enemyBtn = document.createElement('button');
+        enemyBtn.type = 'button';
+        enemyBtn.className = 'btn-enemy';
+        enemyBtn.textContent = '+ ENEMY';
+        enemyBtn.disabled = isPicked;
+        enemyBtn.onclick = () => {
+          const enemySlot = findBestOpenSlot('enemy', hero.lane);
+          quickAssign('enemy', hero.name, enemySlot);
+        };
+
+        actions.appendChild(laneSelect);
+        actions.appendChild(allyBtn);
+        actions.appendChild(enemyBtn);
+        card.appendChild(meta);
+        card.appendChild(actions);
+        resultsEl.appendChild(card);
+      });
+    }
+
+    function handleSearchKeydown(e) {
+      if (e.key === 'Enter') {
+        const q = (e.target.value || '').trim().toLowerCase();
+        if (!q) return;
+        const picked = getPickedNames();
+        const match = ROSTERS[state.game].find(
+          (h) => !picked.has(h.name.toLowerCase()) && (h.name.toLowerCase().includes(q) || h.lane.toLowerCase().includes(q))
+        );
+        if (match) {
+          e.preventDefault();
+          const side = e.shiftKey ? 'enemy' : 'ally';
+          const slot = findBestOpenSlot(side, match.lane);
+          quickAssign(side, match.name, slot);
+        }
+      }
+    }
+
+    function renderStrategy() {
+      const lanes = LANES[state.game];
+      const roster = ROSTERS[state.game];
+      const picked = getPickedNames();
+      const youLane = lanes[state.youIndex] || lanes[0];
+      const youCurrentPick = state.ally[state.youIndex];
+
+      const allyHeroes = state.ally.filter(Boolean);
+      const enemyHeroes = state.enemy.filter(Boolean);
+
+      const allyFrontline = allyHeroes.filter((h) => h.tags.includes('Frontline')).length;
+      const enemyEngage = enemyHeroes.filter((h) => h.tags.includes('Engage') || h.tags.includes('Mobility')).length;
+
+      const candidates = roster
+        .filter((h) => !picked.has(h.name.toLowerCase()))
+        .map((h) => {
+          let score = h.tier === 'S+' ? 30 : h.tier === 'S' ? 20 : 10;
+          if (h.lane.toLowerCase() === youLane.toLowerCase()) score += 25;
+          if (allyFrontline === 0 && h.tags.includes('Frontline')) score += 18;
+          if (enemyEngage >= 2 && h.tags.includes('CC')) score += 14;
+          return { hero: h, score };
+        })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+
+      const out = document.getElementById('strategy-output');
+      out.innerHTML = `
+        <div>
+          <span class="pill ally">Your Role: ${youLane}</span>
+          <span class="pill">Ally Frontline: ${allyFrontline}</span>
+          <span class="pill enemy">Enemy Engage/Dive: ${enemyEngage}</span>
+          <h3 style="margin: 10px 0 6px; font-size: 0.92rem;">Top Pick Suggestions</h3>
+          <ul class="strategy-list">
+            ${
+              youCurrentPick
+                ? `<li>You already locked <strong>${youCurrentPick.name}</strong> (${youCurrentPick.tier}). Alternatives in pool:</li>`
+                : ''
+            }
+            ${candidates
+              .map(
+                (c) =>
+                  `<li><strong>${c.hero.name}</strong> (${c.hero.tier} • ${c.hero.lane}) — ${c.hero.tags.join(', ')}</li>`
+              )
+              .join('')}
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin: 0 0 6px; font-size: 0.92rem;">Teamfight Execution Plan</h3>
+          <ul class="strategy-list">
+            <li><strong>Engage &amp; Frontline:</strong> ${
+              allyFrontline > 0
+                ? 'Let your frontline absorb initial cooldowns before committing backline DPS.'
+                : 'Draft lacks a dedicated frontline—avoid prolonged front-to-back brawls and look for flanks or picks.'
+            }</li>
+            <li><strong>Target Priority:</strong> Isolate enemy backline damage/control and punish overextended divers once their mobility is spent.</li>
+            <li><strong>Objective Control:</strong> Contest neutral objectives only when numbers or vision are favorable, avoiding blind face-checks.</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderDraftBoard();
+      renderQuickSearch();
+      renderStrategy();
+    }
+
+    const META_PATCH_STORAGE_KEY = 'aether_tactics_meta_v1';
+
+    function loadSavedMeta() {
+      try {
+        const raw = localStorage.getItem(META_PATCH_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) {
+        console.warn('Could not read localStorage:', err);
+        return null;
+      }
+    }
+
+    function applyMetaOverrides(metaPayload) {
+      if (!metaPayload || !metaPayload.overrides) return;
+
+      ['hok', 'mlbb'].forEach((gameKey) => {
+        const gameOverride = metaPayload.overrides[gameKey];
+        const roster = ROSTERS[gameKey];
+        if (!gameOverride || !Array.isArray(roster)) return;
+
+        if (gameOverride.tierUpdates) {
+          roster.forEach((hero) => {
+            if (gameOverride.tierUpdates[hero.name]) {
+              hero.tier = gameOverride.tierUpdates[hero.name];
+            }
+          });
+        }
+
+        if (Array.isArray(gameOverride.extraHeroes)) {
+          const existingNames = new Set(roster.map((h) => h.name.toLowerCase()));
+          gameOverride.extraHeroes.forEach((newHero) => {
+            if (newHero && newHero.name && !existingNames.has(newHero.name.toLowerCase())) {
+              roster.push(newHero);
+              existingNames.add(newHero.name.toLowerCase());
+            }
+          });
+        }
+      });
+
+      renderAll();
+    }
+
+    async function syncMetaFromGitHub() {
+      const statusEl = document.getElementById('meta-sync-status');
+      const btnEl = document.getElementById('btn-sync-meta');
+
+      if (!navigator.onLine) {
+        if (statusEl) statusEl.textContent = 'Offline — using saved local meta';
+        return;
+      }
+
+      if (btnEl) btnEl.disabled = true;
+      if (statusEl) statusEl.textContent = 'Checking GitHub for updates...';
+
+      try {
+        const url = `${REMOTE_META_URL}?t=${Date.now()}`;
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const data = await response.json();
+        localStorage.setItem(META_PATCH_STORAGE_KEY, JSON.stringify(data));
+        applyMetaOverrides(data);
+
+        if (statusEl) {
+          statusEl.textContent = `Synced (${data.version || 'latest'})`;
+        }
+      } catch (err) {
+        console.error('Meta sync failed:', err);
+        const cached = loadSavedMeta();
+        if (cached && statusEl) {
+          statusEl.textContent = `Sync failed — keeping cached (${cached.version || 'local'})`;
+        } else if (statusEl) {
+          statusEl.textContent = 'Sync failed — using built-in roster';
+        }
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement && document.activeElement.tagName;
+      if ((e.key === '/' && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        document.getElementById('quick-search-input').focus();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDraftState();
+      renderAll();
+
+      const saved = loadSavedMeta();
+      if (saved) {
+        applyMetaOverrides(saved);
+        const statusEl = document.getElementById('meta-sync-status');
+        if (statusEl) {
+          statusEl.textContent = `Loaded cached meta (${saved.version || 'saved'})`;
+        }
+      }
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service worker registration failed:', err);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b1020" />
-  <title>AETHER Tactics — HoK & MLBB Draft + Teamfight Analyzer</title>
+  <title>AETHER Tactics — Full Roster HoK & MLBB Draft + Teamfight Analyzer</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -125,7 +125,7 @@
   <header>
     <div class="brand">
       <h1>AETHER Tactics — Draft &amp; Teamfight Analyzer</h1>
-      <p id="game-subtitle">Honor of Kings (HoK) &amp; Mobile Legends: Bang Bang (MLBB) • Offline-First PWA</p>
+      <p id="game-subtitle">Honor of Kings (HoK) &amp; Mobile Legends: Bang Bang (MLBB) • Full Roster Offline PWA</p>
     </div>
     <div class="controls">
       <button id="btn-game-hok" type="button" class="active-game" onclick="setGame('hok')">HoK</button>
@@ -139,9 +139,9 @@
 
   <main>
     <section class="card">
-      <h2>Quick Rank Draft Search (Press / or Ctrl+K)</h2>
+      <h2 id="quick-search-heading">Quick Rank Draft Search (Press / or Ctrl+K)</h2>
       <div class="quick-search-row">
-        <input id="quick-search-input" type="text" placeholder="Type hero name or role (e.g., Dunshan, Hirara, Roam, Gold)..." oninput="renderQuickSearch()" onkeydown="handleSearchKeydown(event)" />
+        <input id="quick-search-input" type="text" placeholder="Type hero name, lane, or tag (e.g., Dun, Kaizer, Alessio, Gatotkaca, Hirara)..." oninput="renderQuickSearch()" onkeydown="handleSearchKeydown(event)" />
         <button type="button" onclick="clearQuickSearch()">Clear</button>
       </div>
       <div id="quick-search-results" class="search-results"></div>
@@ -172,52 +172,294 @@
 
     const ROSTERS = {
       hok: [
-        { name: 'Dunshan', lane: 'Clash', tier: 'S+', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
-        { name: 'Wang Wei', lane: 'Mid', tier: 'S', tags: ['Burst', 'Poke'], damage: 'Magic' },
-        { name: 'Flowborn (Tank)', lane: 'Roam', tier: 'S', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
-        { name: 'Flowborn (Marksman)', lane: 'Farm', tier: 'S', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
-        { name: 'Flowborn (Mage)', lane: 'Mid', tier: 'S', tags: ['Burst', 'CC'], damage: 'Magic' },
-        { name: 'Devara', lane: 'Clash', tier: 'A', tags: ['Frontline', 'Sustained DPS'], damage: 'Physical' },
-        { name: 'Yango', lane: 'Jungle', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Physical' },
-        { name: 'Haya', lane: 'Roam', tier: 'A', tags: ['CC', 'Mobility'], damage: 'Magic' },
-        { name: 'Chicha', lane: 'Farm', tier: 'S', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
-        { name: 'Lapulapu', lane: 'Clash', tier: 'A', tags: ['Frontline', 'Burst', 'CC'], damage: 'Physical' },
-        { name: 'Garuda', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
-        { name: 'Umbrosa', lane: 'Clash', tier: 'A', tags: ['Frontline', 'CC'], damage: 'Magic' },
-        { name: "Ao'yin", lane: 'Farm', tier: 'S+', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
-        { name: 'Dyadia', lane: 'Roam', tier: 'S', tags: ['CC', 'Engage'], damage: 'Magic' },
-        { name: 'Augran', lane: 'Jungle', tier: 'S+', tags: ['Frontline', 'Sustained DPS'], damage: 'Physical' },
-        { name: 'Heino', lane: 'Mid', tier: 'A', tags: ['Burst', 'Sustained DPS'], damage: 'Magic' },
-        { name: 'Dolia', lane: 'Roam', tier: 'S', tags: ['CC', 'Engage'], damage: 'Magic' },
-        { name: 'Zuka', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
-        { name: 'Florentino', lane: 'Clash', tier: 'S', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
-        { name: 'Annette', lane: 'Roam', tier: 'A', tags: ['CC', 'Frontline'], damage: 'Magic' }
+        // Clash Lane
+        { name: 'Dun', lane: 'Clash', tier: 'S', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Kaizer', lane: 'Clash', tier: 'A', tags: ['Frontline', 'Burst', 'Engage'], damage: 'Physical' },
+        { name: 'Devara', lane: 'Clash', tier: 'S', tags: ['Frontline', 'CC', 'Burst'], damage: 'Magic' },
+        { name: 'Yango', lane: 'Clash', tier: 'A', tags: ['Burst', 'Mobility', 'Engage'], damage: 'Physical' },
+        { name: 'Chicha', lane: 'Clash', tier: 'S', tags: ['Frontline', 'Sustained DPS'], damage: 'Physical' },
+        { name: 'Lapulapu', lane: 'Clash', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Umbrosa', lane: 'Clash', tier: 'S', tags: ['Frontline', 'CC'], damage: 'Magic' },
+        { name: 'Li Xin', lane: 'Clash', tier: 'S', tags: ['Sustained DPS', 'Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Lian Po', lane: 'Clash', tier: 'S', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Florentino', lane: 'Clash', tier: 'A', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Fatih', lane: 'Clash', tier: 'A', tags: ['Frontline', 'CC', 'Sustained DPS'], damage: 'Physical' },
+        { name: 'Nezha', lane: 'Clash', tier: 'A', tags: ['Engage', 'Mobility', 'CC'], damage: 'Physical' },
+        { name: 'Ata', lane: 'Clash', tier: 'A', tags: ['Frontline', 'CC'], damage: 'Physical' },
+        { name: 'Mi Yue', lane: 'Clash', tier: 'A', tags: ['Sustained DPS', 'Mobility'], damage: 'Magic' },
+        { name: 'Dharma', lane: 'Clash', tier: 'B', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Fuzi', lane: 'Clash', tier: 'B', tags: ['Sustained DPS', 'CC'], damage: 'Physical' },
+        { name: 'Mulan', lane: 'Clash', tier: 'B', tags: ['Burst', 'Mobility', 'CC'], damage: 'Physical' },
+        { name: 'Arthur', lane: 'Clash', tier: 'B', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Wuyan', lane: 'Clash', tier: 'B', tags: ['Frontline', 'CC'], damage: 'Physical' },
+        { name: 'Xiang Yu', lane: 'Clash', tier: 'B', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Yang Jian', lane: 'Clash', tier: 'B', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Bai Qi', lane: 'Clash', tier: 'C', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
+        { name: 'Charlotte', lane: 'Clash', tier: 'C', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Liu Bang', lane: 'Clash', tier: 'C', tags: ['Frontline', 'CC'], damage: 'Magic' },
+        { name: 'Allain', lane: 'Clash', tier: 'C', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Lu Bu', lane: 'Clash', tier: 'C', tags: ['Sustained DPS', 'CC'], damage: 'Physical' },
+        { name: 'Guan Yu', lane: 'Clash', tier: 'C', tags: ['Mobility', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Biron', lane: 'Clash', tier: 'C', tags: ['Frontline', 'Sustained DPS'], damage: 'Physical' },
+        { name: 'Sun Ce', lane: 'Clash', tier: 'C', tags: ['Engage', 'CC', 'Mobility'], damage: 'Physical' },
+        { name: 'Mayene', lane: 'Clash', tier: 'C', tags: ['Sustained DPS', 'CC'], damage: 'Physical' },
+        { name: 'Flowborn (Tank)', lane: 'Clash', tier: 'C', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+
+        // Jungle
+        { name: 'Augran', lane: 'Jungle', tier: 'S+', tags: ['Frontline', 'Sustained DPS', 'Engage'], damage: 'Physical' },
+        { name: 'Zilong', lane: 'Jungle', tier: 'S', tags: ['Burst', 'Mobility', 'Engage'], damage: 'Physical' },
+        { name: 'Xuance', lane: 'Jungle', tier: 'S', tags: ['Burst', 'CC', 'Mobility'], damage: 'Physical' },
+        { name: 'Lam', lane: 'Jungle', tier: 'S', tags: ['Burst', 'Mobility', 'Engage'], damage: 'Physical' },
+        { name: 'Feyd', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Sima Yi', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Magic' },
+        { name: 'Agudo', lane: 'Jungle', tier: 'A', tags: ['Frontline', 'CC'], damage: 'Physical' },
+        { name: 'Yao', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility', 'CC'], damage: 'Physical' },
+        { name: 'Arke', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Wukong', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Ying', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility', 'CC'], damage: 'Physical' },
+        { name: 'Musashi', lane: 'Jungle', tier: 'A', tags: ['Burst', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Li Bai', lane: 'Jungle', tier: 'B', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Gao Changgong', lane: 'Jungle', tier: 'B', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Pei', lane: 'Jungle', tier: 'B', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Butterfly', lane: 'Jungle', tier: 'B', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Dian Wei', lane: 'Jungle', tier: 'B', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
+        { name: 'Menki', lane: 'Jungle', tier: 'B', tags: ['Frontline', 'Sustained DPS'], damage: 'Magic' },
+        { name: 'Ukyo Tachibana', lane: 'Jungle', tier: 'B', tags: ['Burst', 'CC', 'Mobility'], damage: 'Physical' },
+        { name: 'Athena', lane: 'Jungle', tier: 'C', tags: ['Burst', 'Mobility', 'Engage'], damage: 'Physical' },
+        { name: 'Nakoruru', lane: 'Jungle', tier: 'C', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Cirrus', lane: 'Jungle', tier: 'C', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Liu Bei', lane: 'Jungle', tier: 'C', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
+        { name: 'Luna', lane: 'Jungle', tier: 'C', tags: ['Burst', 'Mobility'], damage: 'Magic' },
+        { name: 'Han Xin', lane: 'Jungle', tier: 'C', tags: ['Mobility', 'Burst'], damage: 'Physical' },
+        { name: 'Jing', lane: 'Jungle', tier: 'C', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Flowborn (Assassin)', lane: 'Jungle', tier: 'B', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+
+        // Mid Lane
+        { name: 'Nuwa', lane: 'Mid', tier: 'S', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Kongming', lane: 'Mid', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Magic' },
+        { name: 'Daji', lane: 'Mid', tier: 'S', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Angela', lane: 'Mid', tier: 'S', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Liang', lane: 'Mid', tier: 'S', tags: ['CC', 'Burst'], damage: 'Magic' },
+        { name: 'Wang Zhaojun', lane: 'Mid', tier: 'A', tags: ['CC', 'Sustained DPS'], damage: 'Magic' },
+        { name: 'Shi', lane: 'Mid', tier: 'A', tags: ['CC', 'Burst'], damage: 'Magic' },
+        { name: 'Lorion', lane: 'Mid', tier: 'A', tags: ['Burst', 'Mobility', 'CC'], damage: 'Magic' },
+        { name: 'Wang Wei', lane: 'Mid', tier: 'A', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Yixing', lane: 'Mid', tier: 'B', tags: ['CC', 'Engage'], damage: 'Magic' },
+        { name: 'Garuda', lane: 'Mid', tier: 'B', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Gao', lane: 'Mid', tier: 'B', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Lady Zhen', lane: 'Mid', tier: 'B', tags: ['CC', 'Sustained DPS'], damage: 'Magic' },
+        { name: 'Haya', lane: 'Mid', tier: 'B', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Mozi', lane: 'Mid', tier: 'B', tags: ['CC', 'Engage'], damage: 'Magic' },
+        { name: 'Dr Bian', lane: 'Mid', tier: 'B', tags: ['Sustained DPS', 'CC'], damage: 'Magic' },
+        { name: 'Gan & Mo', lane: 'Mid', tier: 'B', tags: ['Burst'], damage: 'Magic' },
+        { name: 'Yuhuan', lane: 'Mid', tier: 'B', tags: ['Sustained DPS', 'CC'], damage: 'Magic' },
+        { name: 'Milady', lane: 'Mid', tier: 'B', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Zhou Yu', lane: 'Mid', tier: 'C', tags: ['Sustained DPS', 'CC'], damage: 'Magic' },
+        { name: 'Ziya', lane: 'Mid', tier: 'C', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Xiao Qiao', lane: 'Mid', tier: 'C', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Mai Shiranui', lane: 'Mid', tier: 'C', tags: ['Burst', 'Mobility', 'CC'], damage: 'Magic' },
+        { name: 'Shangguan', lane: 'Mid', tier: 'C', tags: ['Burst', 'Mobility'], damage: 'Magic' },
+        { name: 'Heino', lane: 'Mid', tier: 'C', tags: ['Sustained DPS', 'Burst'], damage: 'Magic' },
+        { name: 'Diaochan', lane: 'Mid', tier: 'C', tags: ['Sustained DPS', 'Mobility'], damage: 'Magic' },
+        { name: 'Flowborn (Mage)', lane: 'Mid', tier: 'C', tags: ['Burst', 'CC'], damage: 'Magic' },
+
+        // Farm Lane
+        { name: 'Garo', lane: 'Farm', tier: 'S', tags: ['Sustained DPS'], damage: 'Physical' },
+        { name: 'Luara', lane: 'Farm', tier: 'S', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Chano', lane: 'Farm', tier: 'A', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
+        { name: 'Alessio', lane: 'Farm', tier: 'A', tags: ['Sustained DPS', 'Mobility', 'Burst'], damage: 'Physical' },
+        { name: "Ao'yin", lane: 'Farm', tier: 'A', tags: ['Sustained DPS', 'Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Consort Yu', lane: 'Farm', tier: 'A', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Erin', lane: 'Farm', tier: 'A', tags: ['Sustained DPS', 'Mobility'], damage: 'Magic' },
+        { name: 'Di Renjie', lane: 'Farm', tier: 'B', tags: ['Sustained DPS', 'CC'], damage: 'Physical' },
+        { name: 'Marco Polo', lane: 'Farm', tier: 'B', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Shouyue', lane: 'Farm', tier: 'B', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Meng Ya', lane: 'Farm', tier: 'B', tags: ['Sustained DPS', 'Engage'], damage: 'Physical' },
+        { name: 'Hou Yi', lane: 'Farm', tier: 'B', tags: ['Sustained DPS', 'CC'], damage: 'Physical' },
+        { name: 'Huang Zhong', lane: 'Farm', tier: 'C', tags: ['Sustained DPS'], damage: 'Physical' },
+        { name: 'Lady Sun', lane: 'Farm', tier: 'C', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Luban No. 7', lane: 'Farm', tier: 'C', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
+        { name: 'Fang', lane: 'Farm', tier: 'C', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Arli', lane: 'Farm', tier: 'C', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Flowborn (Marksman)', lane: 'Farm', tier: 'C', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+
+        // Roam
+        { name: 'Cai Yan', lane: 'Roam', tier: 'S', tags: ['CC', 'Frontline'], damage: 'Magic' },
+        { name: 'Dunshan', lane: 'Roam', tier: 'S+', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
+        { name: 'Da Qiao', lane: 'Roam', tier: 'A', tags: ['CC', 'Mobility'], damage: 'Magic' },
+        { name: 'Sakeer', lane: 'Roam', tier: 'A', tags: ['CC'], damage: 'Magic' },
+        { name: 'Zhang Fei', lane: 'Roam', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Yaria', lane: 'Roam', tier: 'A', tags: ['CC', 'Mobility'], damage: 'Magic' },
+        { name: 'Dyadia', lane: 'Roam', tier: 'B', tags: ['CC', 'Engage'], damage: 'Magic' },
+        { name: 'Kui', lane: 'Roam', tier: 'B', tags: ['CC', 'Engage'], damage: 'Magic' },
+        { name: 'Guiguzi', lane: 'Roam', tier: 'B', tags: ['CC', 'Engage', 'Mobility'], damage: 'Magic' },
+        { name: 'Zhuangzi', lane: 'Roam', tier: 'B', tags: ['Frontline', 'CC'], damage: 'Magic' },
+        { name: 'Donghuang', lane: 'Roam', tier: 'B', tags: ['Frontline', 'CC'], damage: 'Magic' },
+        { name: 'Dolia', lane: 'Roam', tier: 'B', tags: ['CC', 'Engage'], damage: 'Magic' },
+        { name: 'Annette', lane: 'Roam', tier: 'C', tags: ['CC', 'Mobility'], damage: 'Magic' },
+        { name: 'Sun Bin', lane: 'Roam', tier: 'C', tags: ['CC', 'Mobility'], damage: 'Magic' },
+        { name: 'Liu Shan', lane: 'Roam', tier: 'C', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Ming', lane: 'Roam', tier: 'C', tags: ['Mobility', 'CC'], damage: 'Magic' },
+        { name: 'Flowborn (Roamer)', lane: 'Roam', tier: 'B', tags: ['CC', 'Frontline'], damage: 'Magic' }
       ],
       mlbb: [
-        { name: 'Hirara', lane: 'EXP', tier: 'S+', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
-        { name: 'Marcel', lane: 'Roam', tier: 'S', tags: ['CC', 'Frontline'], damage: 'Magic' },
-        { name: 'Sora', lane: 'Jungle', tier: 'S+', tags: ['Burst', 'Mobility'], damage: 'Physical' },
-        { name: 'Obsidia', lane: 'Gold', tier: 'S', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
-        { name: 'Zetian', lane: 'Mid', tier: 'S', tags: ['Burst', 'CC'], damage: 'Magic' },
-        { name: 'Kalea', lane: 'Roam', tier: 'S+', tags: ['Engage', 'CC', 'Frontline'], damage: 'Physical' },
-        { name: 'Lukas', lane: 'EXP', tier: 'S', tags: ['Frontline', 'Sustained DPS', 'CC'], damage: 'Physical' },
-        { name: 'Suyou', lane: 'Jungle', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Physical' },
-        { name: 'Zhuxin', lane: 'Mid', tier: 'S+', tags: ['CC', 'Sustained DPS'], damage: 'Magic' },
-        { name: 'Chip', lane: 'Roam', tier: 'S', tags: ['Engage', 'CC', 'Mobility'], damage: 'Magic' },
-        { name: 'Joy', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Magic' },
-        { name: 'Mathilda', lane: 'Roam', tier: 'A', tags: ['Engage', 'Mobility'], damage: 'Magic' },
-        { name: 'Valentina', lane: 'Mid', tier: 'A', tags: ['Burst', 'CC'], damage: 'Magic' },
-        { name: 'Terizla', lane: 'EXP', tier: 'A', tags: ['Frontline', 'CC'], damage: 'Physical' },
+        // A
+        { name: 'Aamon', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Magic' },
+        { name: 'Akai', lane: 'Roam', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Aldous', lane: 'EXP', tier: 'B', tags: ['Burst', 'Engage', 'Mobility'], damage: 'Physical' },
+        { name: 'Alice', lane: 'EXP', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
+        { name: 'Alpha', lane: 'Jungle', tier: 'A', tags: ['Sustained DPS', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Alucard', lane: 'Jungle', tier: 'B', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Angela', lane: 'Roam', tier: 'A', tags: ['CC', 'Mobility'], damage: 'Magic' },
+        { name: 'Argus', lane: 'EXP', tier: 'A', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Arlott', lane: 'EXP', tier: 'S', tags: ['CC', 'Engage', 'Burst'], damage: 'Physical' },
+        { name: 'Atlas', lane: 'Roam', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
+        { name: 'Aulus', lane: 'Jungle', tier: 'B', tags: ['Sustained DPS'], damage: 'Physical' },
+        { name: 'Aurora', lane: 'Mid', tier: 'A', tags: ['CC', 'Burst'], damage: 'Magic' },
+        // B
+        { name: 'Badang', lane: 'EXP', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Balmond', lane: 'Jungle', tier: 'B', tags: ['Frontline', 'Sustained DPS', 'Engage'], damage: 'Physical' },
+        { name: 'Bane', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Sustained DPS'], damage: 'Magic' },
+        { name: 'Barats', lane: 'Jungle', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Baxia', lane: 'Jungle', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
         { name: 'Beatrix', lane: 'Gold', tier: 'A', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
-        { name: 'Fanny', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Belerick', lane: 'Roam', tier: 'A', tags: ['Frontline', 'CC'], damage: 'Magic' },
+        { name: 'Benedetta', lane: 'EXP', tier: 'A', tags: ['Mobility', 'Burst'], damage: 'Physical' },
+        { name: 'Brody', lane: 'Gold', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Bruno', lane: 'Gold', tier: 'A', tags: ['Sustained DPS', 'Burst', 'Mobility'], damage: 'Physical' },
+        // C
+        { name: 'Carmilla', lane: 'Roam', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
+        { name: 'Cecilion', lane: 'Mid', tier: 'A', tags: ['Sustained DPS', 'CC'], damage: 'Magic' },
+        { name: 'Chip', lane: 'Roam', tier: 'S', tags: ['Engage', 'CC', 'Mobility'], damage: 'Magic' },
+        { name: 'Chou', lane: 'Roam', tier: 'A', tags: ['CC', 'Engage', 'Mobility'], damage: 'Physical' },
+        { name: 'Cici', lane: 'EXP', tier: 'S', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Claude', lane: 'Gold', tier: 'A', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Clint', lane: 'Gold', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        // D
+        { name: 'Diggie', lane: 'Roam', tier: 'A', tags: ['CC'], damage: 'Magic' },
+        { name: 'Dyrroth', lane: 'EXP', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        // E
+        { name: 'Edith', lane: 'EXP', tier: 'A', tags: ['Frontline', 'CC', 'Sustained DPS'], damage: 'Magic' },
+        { name: 'Esmeralda', lane: 'EXP', tier: 'A', tags: ['Frontline', 'Sustained DPS', 'Mobility'], damage: 'Magic' },
+        { name: 'Estes', lane: 'Roam', tier: 'A', tags: ['CC'], damage: 'Magic' },
+        { name: 'Eudora', lane: 'Mid', tier: 'B', tags: ['Burst', 'CC'], damage: 'Magic' },
+        // F
+        { name: 'Fanny', lane: 'Jungle', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Faramis', lane: 'Mid', tier: 'A', tags: ['CC', 'Engage'], damage: 'Magic' },
+        { name: 'Floryn', lane: 'Roam', tier: 'A', tags: ['CC'], damage: 'Magic' },
+        { name: 'Franco', lane: 'Roam', tier: 'A', tags: ['CC', 'Engage'], damage: 'Physical' },
+        { name: 'Fredrinn', lane: 'Jungle', tier: 'S+', tags: ['Frontline', 'CC', 'Sustained DPS'], damage: 'Physical' },
+        { name: 'Freya', lane: 'EXP', tier: 'A', tags: ['Sustained DPS', 'CC', 'Engage'], damage: 'Physical' },
+        // G
+        { name: 'Gatotkaca', lane: 'Roam', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
+        { name: 'Gloo', lane: 'EXP', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
+        { name: 'Granger', lane: 'Jungle', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Grock', lane: 'Roam', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Guinevere', lane: 'EXP', tier: 'A', tags: ['CC', 'Burst', 'Mobility'], damage: 'Magic' },
+        { name: 'Gusion', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Magic' },
+        // H
+        { name: 'Hanabi', lane: 'Gold', tier: 'A', tags: ['Sustained DPS'], damage: 'Physical' },
+        { name: 'Harith', lane: 'Gold', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Magic' },
+        { name: 'Harley', lane: 'Jungle', tier: 'B', tags: ['Burst', 'Mobility'], damage: 'Magic' },
+        { name: 'Hayabusa', lane: 'Jungle', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Helcurt', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Hilda', lane: 'Roam', tier: 'A', tags: ['Frontline', 'Mobility', 'Burst'], damage: 'Physical' },
+        { name: 'Hylos', lane: 'Roam', tier: 'S', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
+        // I
+        { name: 'Irithel', lane: 'Gold', tier: 'A', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Ixia', lane: 'Gold', tier: 'A', tags: ['Sustained DPS', 'CC'], damage: 'Physical' },
+        // J
+        { name: 'Jawhead', lane: 'Roam', tier: 'A', tags: ['CC', 'Engage', 'Burst'], damage: 'Physical' },
+        { name: 'Johnson', lane: 'Roam', tier: 'B', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
+        { name: 'Joy', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Magic' },
+        { name: 'Julian', lane: 'Jungle', tier: 'S', tags: ['Burst', 'Mobility', 'CC'], damage: 'Magic' },
+        // K
+        { name: 'Kadita', lane: 'Mid', tier: 'A', tags: ['Burst', 'CC', 'Mobility'], damage: 'Magic' },
+        { name: 'Kagura', lane: 'Mid', tier: 'A', tags: ['Burst', 'Mobility', 'CC'], damage: 'Magic' },
+        { name: 'Kaja', lane: 'Roam', tier: 'A', tags: ['CC', 'Engage', 'Mobility'], damage: 'Magic' },
+        { name: 'Kalea', lane: 'Roam', tier: 'S+', tags: ['Engage', 'CC', 'Frontline'], damage: 'Physical' },
+        { name: 'Karina', lane: 'Jungle', tier: 'B', tags: ['Burst', 'Mobility'], damage: 'Magic' },
+        { name: 'Karrie', lane: 'Gold', tier: 'A', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Khaleed', lane: 'EXP', tier: 'A', tags: ['Sustained DPS', 'Mobility', 'CC'], damage: 'Physical' },
+        { name: 'Khufra', lane: 'Roam', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
+        { name: 'Kimmy', lane: 'Gold', tier: 'B', tags: ['Sustained DPS', 'Mobility'], damage: 'Magic' },
+        // L
+        { name: 'Lancelot', lane: 'Jungle', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Lapu-Lapu', lane: 'EXP', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Layla', lane: 'Gold', tier: 'B', tags: ['Sustained DPS'], damage: 'Physical' },
+        { name: 'Leomord', lane: 'Jungle', tier: 'B', tags: ['Burst', 'Mobility', 'Engage'], damage: 'Physical' },
+        { name: 'Lesley', lane: 'Gold', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Ling', lane: 'Jungle', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Lolita', lane: 'Roam', tier: 'A', tags: ['Frontline', 'CC'], damage: 'Magic' },
+        { name: 'Lukas', lane: 'EXP', tier: 'S', tags: ['Frontline', 'Sustained DPS', 'CC'], damage: 'Physical' },
+        { name: 'Lunox', lane: 'Mid', tier: 'S', tags: ['Burst', 'Sustained DPS'], damage: 'Magic' },
+        { name: 'Luo Yi', lane: 'Mid', tier: 'S', tags: ['CC', 'Burst', 'Mobility'], damage: 'Magic' },
+        // M
+        { name: 'Marcel', lane: 'Roam', tier: 'S', tags: ['CC', 'Frontline'], damage: 'Magic' },
+        { name: 'Martis', lane: 'Jungle', tier: 'A', tags: ['CC', 'Sustained DPS', 'Engage'], damage: 'Physical' },
+        { name: 'Masha', lane: 'EXP', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Mathilda', lane: 'Roam', tier: 'S', tags: ['Engage', 'Mobility', 'CC'], damage: 'Magic' },
+        { name: 'Melissa', lane: 'Gold', tier: 'A', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Minotaur', lane: 'Roam', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
+        { name: 'Minsitthar', lane: 'EXP', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Miya', lane: 'Gold', tier: 'B', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Moskov', lane: 'Gold', tier: 'S', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        // N
+        { name: 'Nana', lane: 'Mid', tier: 'A', tags: ['CC', 'Burst'], damage: 'Magic' },
+        { name: 'Natalia', lane: 'Roam', tier: 'A', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Natan', lane: 'Gold', tier: 'A', tags: ['Sustained DPS', 'Mobility'], damage: 'Magic' },
+        { name: 'Novaria', lane: 'Mid', tier: 'A', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Nolan', lane: 'Jungle', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        // O
+        { name: 'Obsidia', lane: 'Gold', tier: 'S', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
+        { name: 'Odette', lane: 'Mid', tier: 'B', tags: ['Burst', 'CC'], damage: 'Magic' },
+        // P
+        { name: 'Paquito', lane: 'EXP', tier: 'A', tags: ['Burst', 'Mobility', 'CC'], damage: 'Physical' },
+        { name: 'Pharsa', lane: 'Mid', tier: 'S', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Phoveus', lane: 'EXP', tier: 'S', tags: ['Frontline', 'CC', 'Engage'], damage: 'Magic' },
+        { name: 'Popol and Kupa', lane: 'Gold', tier: 'A', tags: ['Sustained DPS', 'CC'], damage: 'Physical' },
+        // R
+        { name: 'Rafaela', lane: 'Roam', tier: 'A', tags: ['CC', 'Mobility'], damage: 'Magic' },
+        { name: 'Roger', lane: 'Jungle', tier: 'S', tags: ['Sustained DPS', 'Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Ruby', lane: 'EXP', tier: 'S', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        // S
+        { name: 'Saber', lane: 'Jungle', tier: 'B', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Selena', lane: 'Roam', tier: 'A', tags: ['Burst', 'CC', 'Mobility'], damage: 'Magic' },
+        { name: 'Silvanna', lane: 'EXP', tier: 'B', tags: ['CC', 'Engage'], damage: 'Magic' },
+        { name: 'Sora', lane: 'EXP', tier: 'S+', tags: ['Frontline', 'Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Sun', lane: 'EXP', tier: 'B', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        { name: 'Suyou', lane: 'Jungle', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        // T
+        { name: 'Terizla', lane: 'EXP', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        { name: 'Thamuz', lane: 'EXP', tier: 'A', tags: ['Sustained DPS', 'Frontline', 'Mobility'], damage: 'Physical' },
         { name: 'Tigreal', lane: 'Roam', tier: 'A', tags: ['Frontline', 'CC', 'Engage'], damage: 'Physical' },
+        // U
+        { name: 'Uranus', lane: 'EXP', tier: 'A', tags: ['Frontline', 'Mobility'], damage: 'Magic' },
+        // V
+        { name: 'Vale', lane: 'Mid', tier: 'B', tags: ['Burst', 'CC', 'Mobility'], damage: 'Magic' },
+        { name: 'Valentina', lane: 'Mid', tier: 'S', tags: ['Burst', 'CC', 'Mobility'], damage: 'Magic' },
+        { name: 'Valir', lane: 'Mid', tier: 'A', tags: ['CC', 'Burst'], damage: 'Magic' },
+        { name: 'Vexana', lane: 'Mid', tier: 'S', tags: ['CC', 'Burst'], damage: 'Magic' },
+        // W
+        { name: 'Wanwan', lane: 'Gold', tier: 'A', tags: ['Sustained DPS', 'Mobility'], damage: 'Physical' },
+        // X
+        { name: 'X.Borg', lane: 'EXP', tier: 'A', tags: ['Sustained DPS', 'Burst'], damage: 'Physical' },
         { name: 'Xavier', lane: 'Mid', tier: 'A', tags: ['CC', 'Sustained DPS'], damage: 'Magic' },
-        { name: 'Ruby', lane: 'EXP', tier: 'S', tags: ['Frontline', 'CC'], damage: 'Physical' },
-        { name: 'Harith', lane: 'Gold', tier: 'S', tags: ['Burst', 'Mobility'], damage: 'Magic' }
+        // Y
+        { name: 'Yin', lane: 'Jungle', tier: 'B', tags: ['Burst', 'CC', 'Mobility'], damage: 'Physical' },
+        { name: 'Yi Sun-shin', lane: 'Jungle', tier: 'A', tags: ['Sustained DPS', 'Burst', 'Mobility'], damage: 'Physical' },
+        { name: 'Yu Zhong', lane: 'EXP', tier: 'S', tags: ['Frontline', 'Sustained DPS', 'Engage'], damage: 'Physical' },
+        // Z
+        { name: 'Zask', lane: 'Mid', tier: 'B', tags: ['Sustained DPS', 'Burst'], damage: 'Magic' },
+        { name: 'Zetian', lane: 'Mid', tier: 'S', tags: ['Burst', 'CC'], damage: 'Magic' },
+        { name: 'Zhuxin', lane: 'Mid', tier: 'S+', tags: ['CC', 'Sustained DPS'], damage: 'Magic' },
+        { name: 'Zilong', lane: 'EXP', tier: 'B', tags: ['Burst', 'Mobility'], damage: 'Physical' },
+        // Newest live hero (#133)
+        { name: 'Hirara', lane: 'Jungle', tier: 'S+', tags: ['Burst', 'Mobility'], damage: 'Physical' }
       ]
     };
 
-    const META_STORAGE_KEY = 'aether_tactics_meta_v1';
+    const META_PATCH_STORAGE_KEY = 'aether_tactics_meta_v1';
     const DRAFT_STORAGE_KEY = 'aether_tactics_draft_v1';
     const REMOTE_META_URL = './meta-data.json';
 
@@ -256,8 +498,8 @@
       document.getElementById('btn-game-mlbb').classList.toggle('active-game', gameKey === 'mlbb');
       document.getElementById('game-subtitle').textContent =
         gameKey === 'hok'
-          ? 'Honor of Kings (HoK) • Clash / Jungle / Mid / Farm / Roam • Offline-First PWA'
-          : 'Mobile Legends: Bang Bang (MLBB) • EXP / Jungle / Mid / Gold / Roam • Offline-First PWA';
+          ? 'Honor of Kings (HoK) • Clash / Jungle / Mid / Farm / Roam • Full Roster Offline PWA'
+          : 'Mobile Legends: Bang Bang (MLBB) • EXP / Jungle / Mid / Gold / Roam • Full 133-Hero Roster PWA';
       saveDraftState();
       renderAll();
     }
@@ -305,12 +547,12 @@
       const roster = ROSTERS[state.game];
       const find = (name) => roster.find((h) => h.name === name) || roster[0];
       if (state.game === 'hok') {
-        state.ally = [find('Dunshan'), find('Yango'), find('Wang Wei'), find('Chicha'), null];
-        state.enemy = [find('Florentino'), find('Augran'), find('Heino'), find("Ao'yin"), find('Dyadia')];
+        state.ally = [find('Dun'), find('Augran'), find('Wang Wei'), find('Alessio'), null];
+        state.enemy = [find('Kaizer'), find('Lam'), find('Angela'), find('Garo'), find('Dunshan')];
         state.youIndex = 4;
       } else {
-        state.ally = [find('Hirara'), find('Sora'), find('Zetian'), find('Obsidia'), null];
-        state.enemy = [find('Lukas'), find('Suyou'), find('Zhuxin'), find('Harith'), find('Chip')];
+        state.ally = [find('Terizla'), find('Fredrinn'), find('Vexana'), find('Obsidia'), null];
+        state.enemy = [find('Sora'), find('Hirara'), find('Zhuxin'), find('Karrie'), find('Marcel')];
         state.youIndex = 4;
       }
       saveDraftState();
@@ -402,13 +644,20 @@
       const lanes = LANES[state.game];
       const picked = getPickedNames();
       const resultsEl = document.getElementById('quick-search-results');
+      const headingEl = document.getElementById('quick-search-heading');
 
-      const matches = roster
-        .filter((h) => !q || h.name.toLowerCase().includes(q) || h.lane.toLowerCase().includes(q) || h.tags.some((t) => t.toLowerCase().includes(q)))
-        .slice(0, 8);
+      const matches = roster.filter(
+        (h) =>
+          !q ||
+          h.name.toLowerCase().includes(q) ||
+          h.lane.toLowerCase().includes(q) ||
+          h.tags.some((t) => t.toLowerCase().includes(q))
+      );
+
+      headingEl.textContent = `Quick Rank Draft Search (${matches.length} / ${roster.length} Heroes • Press / or Ctrl+K)`;
 
       resultsEl.innerHTML = '';
-      matches.forEach((hero) => {
+      matches.slice(0, 12).forEach((hero) => {
         const isPicked = picked.has(hero.name.toLowerCase());
         const defaultAllySlot = findBestOpenSlot('ally', hero.lane);
 
@@ -490,7 +739,7 @@
       const candidates = roster
         .filter((h) => !picked.has(h.name.toLowerCase()))
         .map((h) => {
-          let score = h.tier === 'S+' ? 30 : h.tier === 'S' ? 20 : 10;
+          let score = h.tier === 'S+' ? 35 : h.tier === 'S' ? 25 : h.tier === 'A' ? 15 : 8;
           if (h.lane.toLowerCase() === youLane.toLowerCase()) score += 25;
           if (allyFrontline === 0 && h.tags.includes('Frontline')) score += 18;
           if (enemyEngage >= 2 && h.tags.includes('CC')) score += 14;
@@ -540,8 +789,6 @@
       renderQuickSearch();
       renderStrategy();
     }
-
-    const META_PATCH_STORAGE_KEY = 'aether_tactics_meta_v1';
 
     function loadSavedMeta() {
       try {

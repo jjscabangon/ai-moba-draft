@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aether-tactics-cache-v3';
+const CACHE_NAME = 'aether-tactics-cache-v4';
 const CORE_ASSETS = [
   './',
   './index.html',

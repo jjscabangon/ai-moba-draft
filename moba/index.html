@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b1020" />
-  <title>AETHER Tactics — Full Roster HoK & MLBB Draft + Teamfight Analyzer</title>
+  <title>AETHER Tactics (/moba) — ai.saan.app</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -24,24 +24,87 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
     }
-    header {
+
+    /* Standardized Fork Header */
+    header.site-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    header.site-header h1 { margin: 0; font-size: 1.15rem; }
+    header.site-header h1 a { color: var(--text); text-decoration: none; }
+    header.site-header h1 a:hover { color: var(--ally); }
+    .subpage-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+    .subpage-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-weight: 600;
+    }
+    .subpage-nav a:hover {
+      color: var(--ally);
+      border-color: var(--border);
+    }
+    .subpage-nav a.active-route {
+      color: var(--ally);
+      background: var(--ally-soft);
+      border-color: var(--ally);
+    }
+    .powered-by {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .powered-by a, .app-footer a {
+      color: var(--ally);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .powered-by a:hover, .app-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Tool Sub-Toolbar */
+    .tool-bar {
+      max-width: 1280px;
+      width: 100%;
+      margin: 18px auto 0;
+      padding: 0 20px;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 20px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
     }
-    .brand h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.4px; }
-    .brand p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+    .tool-title h2 { margin: 0; font-size: 1.05rem; }
+    .tool-title p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
     button, select, input {
       font: inherit;
       color: var(--text);
@@ -57,7 +120,15 @@
     button.btn-enemy { background: var(--enemy-soft); border-color: var(--enemy); color: var(--enemy); }
     #meta-sync-status { font-size: 0.78rem; color: var(--ok); padding: 0 6px; }
 
-    main { max-width: 1280px; margin: 0 auto; padding: 18px 20px 48px; display: grid; gap: 18px; }
+    main {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px 36px;
+      display: grid;
+      gap: 18px;
+    }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -119,14 +190,41 @@
     .pill.enemy { border-color: var(--enemy); color: var(--enemy); }
     ul.strategy-list { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
     ul.strategy-list li { margin-bottom: 6px; }
+
+    /* Standardized Fork Footer */
+    .app-footer {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto 24px;
+      padding: 14px 20px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <h1>AETHER Tactics — Draft &amp; Teamfight Analyzer</h1>
-      <span class="powered-by">Powered by <a href="https://saan.app" target="_blank" rel="noopener noreferrer">Saan.App</a></span>
-      <p id="game-subtitle">Honor of Kings (HoK) &amp; Mobile Legends: Bang Bang (MLBB) • Full Roster Offline PWA</p>
+  <header class="site-header">
+    <div class="header-left">
+      <h1><a href="../">ai.saan.app — Tool Fork &amp; Launcher</a></h1>
+      <nav class="subpage-nav" aria-label="Tool navigation">
+        <a href="../">← Fork (/)</a>
+        <a href="./" class="active-route">/moba</a>
+        <a href="../tool2/">/tool2</a>
+        <a href="../tool3/">/tool3</a>
+      </nav>
+    </div>
+    <span class="powered-by">Powered by <a href="https://saan.app" target="_blank" rel="noopener noreferrer">Saan.App</a></span>
+  </header>
+
+  <div class="tool-bar">
+    <div class="tool-title">
+      <h2>AETHER Tactics — Draft &amp; Teamfight Analyzer</h2>
+      <p id="game-subtitle">Honor of Kings (HoK) • Clash / Jungle / Mid / Farm / Roam • Full Roster Offline PWA</p>
     </div>
     <div class="controls">
       <button id="btn-game-hok" type="button" class="active-game" onclick="setGame('hok')">HoK</button>
@@ -136,7 +234,7 @@
       <button id="btn-sync-meta" type="button" onclick="syncMetaFromGitHub()">↻ Check for Meta Updates</button>
       <span id="meta-sync-status">Offline Ready (Built-in Meta)</span>
     </div>
-  </header>
+  </div>
 
   <main>
     <section class="card">
@@ -166,8 +264,8 @@
   </main>
 
   <footer class="app-footer">
-  <span>Powered by <a href="https://saan.app" target="_blank" rel="noopener noreferrer">Saan.App</a></span>
-  <span>• Offline-First Draft &amp; Teamfight Analyzer</span>
+    <span>Powered by <a href="https://saan.app" target="_blank" rel="noopener noreferrer">Saan.App</a></span>
+    <span>ai.saan.app • Multi-Tool Suite</span>
   </footer>
 
   <script>

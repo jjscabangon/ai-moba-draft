@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-saan-app-cache-v7.8';
+const CACHE_NAME = 'ai-saan-app-cache-v7.9';
 const CORE_ASSETS = [
   './',
   './index.html',

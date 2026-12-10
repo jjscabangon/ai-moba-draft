@@ -11,11 +11,13 @@
       --panel: #131b33;
       --panel-2: #192444;
       --border: #283763;
+      --border-strong: rgba(34, 211, 238, 0.45);
       --text: #eef3ff;
       --muted: #95a5c6;
       --accent: #22d3ee;
       --accent-soft: rgba(34, 211, 238, 0.14);
       --gold: #fbbf24;
+      --radius-md: 12px;
     }
     * { box-sizing: border-box; }
     body {
@@ -80,6 +82,33 @@
       color: var(--accent);
       font-weight: 700;
     }
+    .container {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font: inherit;
+      font-weight: 700;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel-2);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), #0891b2);
+      color: #04101c;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
     .redirect-bar {
       margin-top: 24px;
       padding: 14px 18px;
@@ -103,18 +132,6 @@
       padding: 7px 12px;
       font-weight: 600;
     }
-    .app-footer {
-      max-width: 980px;
-      width: 100%;
-      margin: 0 auto 24px;
-      padding: 14px 24px 0;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
     /* Footer + Catchy Launch CTA + Standardized Fork Footer */
     footer.site-footer {
       margin-top: auto;
@@ -241,10 +258,10 @@
       </div>
 
       <!-- Standardized ai.saan.app Footer -->
-      <!-- <div class="app-footer">
+      <div class="app-footer">
         <span>Powered by <a href="https://saan.app" target="_blank" rel="noopener noreferrer">Saan.App</a></span>
         <span>ai.saan.app • Multi-Tool Suite</span>
-      </div> -->
+      </div>
     </div>
   </footer>
 

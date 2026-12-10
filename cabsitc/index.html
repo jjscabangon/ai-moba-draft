@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <title>CABS ITC (/cabsitc) — ai.saan.app</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1526;
+      --surface-2: #141e36;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.12);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(129, 140, 248, 0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Standardized ai.saan.app Header */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 24px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header.site-header h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+    }
+
+    header.site-header h1 a:hover {
+      color: var(--accent);
+    }
+
+    .subpage-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .subpage-nav a {
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .subpage-nav a:hover {
+      color: var(--accent);
+      border-color: var(--border);
+    }
+
+    .subpage-nav a.active-route {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+    }
+
+    .powered-by {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .powered-by a {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .powered-by a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      border-color: transparent;
+      color: #04101c;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.28);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      border-color: transparent;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 42px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.15rem, 4.8vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 850;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--ok));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p.lead {
+      margin: 0 0 26px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .metric-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Hero Spotlight Card */
+    .hero-panel {
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ok);
+      background: var(--ok-soft);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    .stack-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .panel-quote {
+      margin: 0;
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent);
+      background: rgba(7, 11, 20, 0.55);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 54ch;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .service-card h3 {
+      margin: 0;
+      font-size: 1.06rem;
+    }
+
+    .service-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .step-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* miniSite Plans & Estimator */
+    .billing-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 999px;
+    }
+
+    .billing-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .billing-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .plan-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), var(--surface));
+    }
+
+    .plan-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .plan-price {
+      font-size: 1.85rem;
+      font-weight: 850;
+      margin: 8px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plan-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .plan-list li::before {
+      content: "✓ ";
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .estimator-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .estimator-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    select, input, textarea {
+      font: inherit;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Contact Band */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-card, .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .info-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-k {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .info-v {
+      margin-top: 3px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .form-two {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .status-msg {
+      font-size: 0.86rem;
+      color: var(--ok);
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    /* Footer + Catchy Launch CTA + Standardized Fork Footer */
+    footer.site-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      background: rgba(14, 21, 38, 0.65);
+      padding: 28px 0 32px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-cta-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(120deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-strong);
+    }
+
+    .footer-cta-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .footer-cta-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .app-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .app-footer a {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .app-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <h1><a href="../">ai.saan.app — Tool Fork &amp; Launcher</a></h1>
+      <nav class="subpage-nav" aria-label="Tool navigation">
+        <a href="../">← Fork (/)</a>
+        <a href="../moba/">/moba</a>
+        <a href="../chrono/">/chrono</a>
+        <a href="../tool3/">/tool3</a>
+        <a href="./" class="active-route">/cabsitc</a>
+      </nav>
+    </div>
+    <span class="powered-by">Powered by <a href="https://saan.app" target="_blank" rel="noopener noreferrer">Saan.App</a></span>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <div class="container hero">
+      <div>
+        <div class="eyebrow">ai.saan.app/cabsitc • IT Consultancy &amp; Engineering</div>
+        <h1>Build reliable software &amp; scale operations with <span class="grad">CABS ITC</span>.</h1>
+        <p class="lead">
+          We partner with businesses to deliver software development, quality assurance, Agile project management,
+          social media operations, and fast-launch digital storefronts—backed by practical engineering discipline.
+        </p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-primary">Explore Capabilities</a>
+          <a href="#minisite" class="btn btn-ghost">View miniSite Plans</a>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val">24 hrs</div>
+            <div class="metric-lbl">miniSite launch turnaround</div>
+          </div>
+          <div>
+            <div class="metric-val">Agile + QA</div>
+            <div class="metric-lbl">Structured delivery sprints</div>
+          </div>
+          <div>
+            <div class="metric-val">Cavite, PH</div>
+            <div class="metric-lbl">Regional &amp; remote support</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Core Delivery Snapshot">
+        <div class="panel-top">
+          <strong style="font-size:0.98rem;">Core Practice Areas</strong>
+          <span class="live-pill"><span class="live-dot"></span>Accepting Projects</span>
+        </div>
+        <div class="stack-chips">
+          <span class="chip">Software Development</span>
+          <span class="chip">Software QA &amp; Testing</span>
+          <span class="chip">Project Management</span>
+          <span class="chip">Agile Methodology</span>
+          <span class="chip">Social Media Management</span>
+          <span class="chip">IT Outsourcing</span>
+        </div>
+        <blockquote class="panel-quote">
+          “Quality-at-speed engineering: clear roadmaps, thorough testing, and modern web presence without unnecessary overhead.”
+        </blockquote>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:0.84rem; color:var(--muted);">
+          <span>Kawit, Cavite • Remote Ready</span>
+          <a href="#contact" style="color:var(--accent); font-weight:700;">Start a brief →</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>End-to-End IT &amp; Digital Services</h2>
+            <p>Practical consulting and execution teams tailored to startups, growing enterprises, and brand launches.</p>
+          </div>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">💻</div>
+            <h3>Software Development</h3>
+            <p>Custom web applications, business tools, and modern front-end/back-end systems built for maintainability and speed.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🧪</div>
+            <h3>Software QA &amp; Testing</h3>
+            <p>Test planning, regression verification, edge-case coverage, and release readiness checks to ship with confidence.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">📋</div>
+            <h3>Project Management</h3>
+            <p>Scope alignment, milestone tracking, risk mitigation, and stakeholder reporting that keep complex builds on track.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">⚡</div>
+            <h3>Agile Methodology</h3>
+            <p>Sprint cadence setup, backlog refinement, team ceremonies, and continuous delivery practices adapted to your team.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">📣</div>
+            <h3>Social Media Management</h3>
+            <p>Consistent content calendars, brand-aligned visuals, and channel execution to grow visibility and customer engagement.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🌐</div>
+            <h3>miniSite &amp; Web Presence</h3>
+            <p>Fast, responsive business websites under a Saan.App sub-domain or your own custom domain with optional marketing content.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>How We Deliver</h2>
+            <p>Transparent checkpoints from discovery to launch so you always know what is shipping next.</p>
+          </div>
+        </div>
+        <div class="process-grid">
+          <div class="step-card">
+            <div class="step-num">01 / DISCOVER</div>
+            <h3>Scope &amp; Goals</h3>
+            <p>We audit your current workflows, timelines, and target outcomes to define clear deliverables.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02 / PLAN</div>
+            <h3>Sprint Roadmap</h3>
+            <p>Work is broken into prioritized milestones with clear acceptance criteria and realistic estimates.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03 / BUILD &amp; QA</div>
+            <h3>Iterative Execution</h3>
+            <p>We build, test, and refine continuously—catching defects early before they reach your users.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04 / LAUNCH</div>
+            <h3>Handover &amp; Support</h3>
+            <p>Smooth deployment, documentation, and ongoing support options as your business scales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- miniSite Plans & Estimator -->
+    <section id="minisite">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>miniSite Plans &amp; Quick Estimator</h2>
+            <p>Get a clean business web presence quickly—choose annual savings or monthly billing, and optionally add a custom domain.</p>
+          </div>
+          <div class="billing-bar" role="group" aria-label="Billing Cycle">
+            <button type="button" class="billing-btn active" id="btn-annual" onclick="setBilling('annual')">Annual (Save)</button>
+            <button type="button" class="billing-btn" id="btn-monthly" onclick="setBilling('monthly')">Monthly</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan-card">
+            <div>
+              <div class="plan-name">Starter</div>
+              <div class="plan-price" id="price-starter">₱4,990 <span style="font-size:0.88rem; color:var(--muted); font-weight:600;">/ yr</span></div>
+              <div class="plan-sub" id="sub-starter">Billed annually • Sub-domain under Saan.App</div>
+              <ul class="plan-list">
+                <li>Fast 24-hr website build turnaround</li>
+                <li>Sub-domain under Saan.App</li>
+                <li>Essential business info &amp; contact layout</li>
+                <li>Optional add-on: weekly marketing content</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-ghost" onclick="selectPlanInForm('Starter')">Choose Starter</a>
+          </article>
+
+          <article class="plan-card featured">
+            <div>
+              <div class="plan-name">Explorer • Popular</div>
+              <div class="plan-price" id="price-explorer">₱7,689 <span style="font-size:0.88rem; color:var(--muted); font-weight:600;">/ yr</span></div>
+              <div class="plan-sub" id="sub-explorer">Billed annually • Includes weekly marketing content</div>
+              <ul class="plan-list">
+                <li>Everything in Starter</li>
+                <li>Weekly marketing content included</li>
+                <li>Sub-domain under Saan.App</li>
+                <li>Ideal for active local &amp; online brands</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-primary" onclick="selectPlanInForm('Explorer')">Choose Explorer</a>
+          </article>
+
+          <article class="plan-card">
+            <div>
+              <div class="plan-name">Custom Domain / Partner</div>
+              <div class="plan-price" id="price-custom">₱11,988 <span style="font-size:0.88rem; color:var(--muted); font-weight:600;">base / yr</span></div>
+              <div class="plan-sub" id="sub-custom">Own main domain • Dedicated support &amp; domain emails</div>
+              <ul class="plan-list">
+                <li>Your own main domain (e.g., yourbrand.com)</li>
+                <li>Dedicated support team &amp; up to 2 domain emails</li>
+                <li>Expanded multi-branch / partner flexibility</li>
+                <li>Final price varies by chosen domain name</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-ghost" onclick="selectPlanInForm('Custom Domain / Partner')">Inquire Custom Domain</a>
+          </article>
+        </div>
+
+        <div class="estimator-box">
+          <div>
+            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); font-weight:800;">Interactive Plan Calculator</div>
+            <div style="font-size:1.25rem; font-weight:800; margin-top:2px;" id="est-total">₱4,990 / year</div>
+            <div style="font-size:0.84rem; color:var(--muted);" id="est-note">Starter plan • Annual billing • Saan.App sub-domain</div>
+          </div>
+          <div class="estimator-controls">
+            <select id="est-plan" aria-label="Select Plan" onchange="updateEstimator()">
+              <option value="starter">Starter</option>
+              <option value="explorer">Explorer (Weekly Content)</option>
+              <option value="custom">Own Main Domain Base</option>
+            </select>
+            <label class="check-label">
+              <input type="checkbox" id="est-domain-addon" onchange="updateEstimator()" />
+              <span>Add Custom Domain upgrade (+₱6,998/yr equivalent)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Start a Conversation</h2>
+            <p>Tell us about your project, QA or Agile consulting needs, or miniSite setup.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="info-card">
+            <h3 style="margin:0 0 8px; font-size:1.08rem;">Direct Contact &amp; Office</h3>
+            <p style="margin:0 0 12px; font-size:0.88rem; color:var(--muted);">Reach out directly or fill in your brief on the right to copy a structured inquiry.</p>
+            <div class="info-row">
+              <div class="info-k">Email</div>
+              <div class="info-v"><a href="mailto:admin@cabsitc.com" style="color:var(--accent);">admin@cabsitc.com</a></div>
+            </div>
+            <div class="info-row">
+              <div class="info-k">Office Location</div>
+              <div class="info-v">Incub8 Unit S13, 2nd Floor, Robertson Plaza, Centennial Road, Tabon 1, Kawit, Cavite, Philippines 4104</div>
+            </div>
+            <div class="info-row">
+              <div class="info-k">Subpage &amp; Partner Links</div>
+              <div class="info-v">
+                <a href="./" style="color:var(--accent);">ai.saan.app/cabsitc/</a> •
+                <a href="https://cabsitc.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">cabsitc.com</a> •
+                <a href="https://sourceit.saan.app/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">sourceit.saan.app</a>
+              </div>
+            </div>
+          </div>
+
+          <form class="form-card form-grid" onsubmit="handleInquirySubmit(event)">
+            <h3 style="margin:0; font-size:1.08rem;">Project Brief Generator</h3>
+            <div class="form-two">
+              <input type="text" id="inq-name" placeholder="Your Name" required />
+              <input type="email" id="inq-email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-two">
+              <select id="inq-service">
+                <option value="Software Development">Software Development</option>
+                <option value="Software QA & Testing">Software QA &amp; Testing</option>
+                <option value="Project Management & Agile">Project Management &amp; Agile</option>
+                <option value="Social Media Management">Social Media Management</option>
+                <option value="miniSite — Starter">miniSite — Starter</option>
+                <option value="miniSite — Explorer">miniSite — Explorer</option>
+                <option value="miniSite — Custom Domain / Partner">miniSite — Custom Domain / Partner</option>
+              </select>
+              <input type="text" id="inq-timeline" placeholder="Target timeline (e.g., 2 weeks, Q1)" />
+            </div>
+            <textarea id="inq-msg" rows="4" placeholder="Briefly describe your goals, deliverables, or questions..."></textarea>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <button type="submit" class="btn btn-primary">Copy Brief &amp; Open Mail</button>
+              <button type="button" class="btn btn-ghost" onclick="copyBriefOnly()">Copy Brief Text</button>
+            </div>
+            <div class="status-msg" id="inq-status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <!-- Catchy Subpage Launch CTA -->
+      <div class="footer-cta-banner">
+        <div>
+          <div class="footer-cta-title">Want your own site or custom web tool built fast?</div>
+          <div class="footer-cta-sub">Launch with <a href="./" style="color:var(--accent); font-weight:700;">ai.saan.app/cabsitc</a> or visit <a href="https://cabsitc.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700;">CABSITC.com</a>!</div>
+        </div>
+        <a href="#contact" class="btn btn-primary">Launch Your Site →</a>
+      </div>
+
+      <!-- Standardized ai.saan.app Footer -->
+      <div class="app-footer">
+        <span>Powered by <a href="https://saan.app" target="_blank" rel="noopener noreferrer">Saan.App</a></span>
+        <span>ai.saan.app • Multi-Tool Suite</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let billingMode = 'annual';
+
+    function formatPeso(amount) {
+      return '₱' + Number(amount).toLocaleString('en-PH');
+    }
+
+    function setBilling(mode) {
+      billingMode = mode;
+      document.getElementById('btn-annual').classList.toggle('active', mode === 'annual');
+      document.getElementById('btn-monthly').classList.toggle('active', mode === 'monthly');
+
+      const starterPrice = document.getElementById('price-starter');
+      const starterSub = document.getElementById('sub-starter');
+      const explorerPrice = document.getElementById('price-explorer');
+      const explorerSub = document.getElementById('sub-explorer');
+
+      if (mode === 'annual') {
+        starterPrice.innerHTML = '₱4,990 <span style="font-size:0.88rem; color:var(--muted); font-weight:600;">/ yr</span>';
+        starterSub.textContent = 'Billed annually (vs ₱5,988 regular) • Sub-domain under Saan.App';
+        explorerPrice.innerHTML = '₱7,689 <span style="font-size:0.88rem; color:var(--muted); font-weight:600;">/ yr</span>';
+        explorerSub.textContent = 'Billed annually • Includes weekly marketing content';
+      } else {
+        starterPrice.innerHTML = '₱699 <span style="font-size:0.88rem; color:var(--muted); font-weight:600;">/ mo</span>';
+        starterSub.textContent = 'Billed monthly • Cancel anytime • Sub-domain under Saan.App';
+        explorerPrice.innerHTML = '₱699+ <span style="font-size:0.88rem; color:var(--muted); font-weight:600;">/ mo</span>';
+        explorerSub.textContent = 'Monthly billing option • Weekly marketing content available';
+      }
+
+      updateEstimator();
+    }
+
+    function updateEstimator() {
+      const plan = document.getElementById('est-plan').value;
+      const domainUpgrade = document.getElementById('est-domain-addon').checked;
+      const totalEl = document.getElementById('est-total');
+      const noteEl = document.getElementById('est-note');
+
+      if (billingMode === 'annual') {
+        let base = 4990;
+        let label = 'Starter';
+        if (plan === 'explorer') {
+          base = 7689;
+          label = 'Explorer';
+        } else if (plan === 'custom') {
+          base = 11988;
+          label = 'Custom Domain / Partner Base';
+        }
+        const extra = (plan !== 'custom' && domainUpgrade) ? 6998 : 0;
+        totalEl.textContent = `${formatPeso(base + extra)} / year`;
+        noteEl.textContent = `${label} • Annual billing${extra ? ' + custom domain upgrade' : ' • Domain fees may vary'}`;
+      } else {
+        let base = 699;
+        let label = 'Starter';
+        if (plan === 'explorer') {
+          base = 999;
+          label = 'Explorer (with weekly content)';
+        } else if (plan === 'custom') {
+          base = 11988;
+          label = 'Custom Domain Base (Annual reference)';
+        }
+        if (plan === 'custom') {
+          totalEl.textContent = `${formatPeso(11988)} base / year`;
+          noteEl.textContent = 'Custom main domain plans are quoted annually based on domain choice.';
+        } else {
+          const extra = domainUpgrade ? 599 : 0;
+          totalEl.textContent = `${formatPeso(base + extra)} / month`;
+          noteEl.textContent = `${label} • Monthly billing${extra ? ' + domain add-on' : ' • Cancel anytime'}`;
+        }
+      }
+    }
+
+    function selectPlanInForm(planName) {
+      const sel = document.getElementById('inq-service');
+      const map = {
+        'Starter': 'miniSite — Starter',
+        'Explorer': 'miniSite — Explorer',
+        'Custom Domain / Partner': 'miniSite — Custom Domain / Partner'
+      };
+      if (map[planName]) sel.value = map[planName];
+    }
+
+    function buildInquiryText() {
+      const name = document.getElementById('inq-name').value.trim() || 'prospective client';
+      const email = document.getElementById('inq-email').value.trim() || 'not provided';
+      const service = document.getElementById('inq-service').value;
+      const timeline = document.getElementById('inq-timeline').value.trim() || 'Flexible';
+      const msg = document.getElementById('inq-msg').value.trim() || 'Looking to discuss scope and next steps.';
+
+      return [
+        'Hello CABS ITC Team,',
+        '',
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Service / Plan: ${service}`,
+        `Target Timeline: ${timeline}`,
+        '',
+        'Project Details:',
+        msg
+      ].join('\n');
+    }
+
+    function copyBriefOnly() {
+      const text = buildInquiryText();
+      const status = document.getElementById('inq-status');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          status.textContent = 'Brief copied to clipboard. You can paste it into email or chat.';
+        }).catch(() => {
+          status.textContent = 'Ready below—select and copy your brief text.';
+        });
+      } else {
+        status.textContent = 'Ready—use your email client to send your brief.';
+      }
+    }
+
+    function handleInquirySubmit(event) {
+      event.preventDefault();
+      const service = document.getElementById('inq-service').value;
+      const body = buildInquiryText();
+      copyBriefOnly();
+      const subject = encodeURIComponent(`Inquiry: ${service} — CABS ITC`);
+      window.location.href = `mailto:admin@cabsitc.com?subject=${subject}&body=${encodeURIComponent(body)}`;
+    }
+
+    updateEstimator();
+  </script>
+</body>
+</html>

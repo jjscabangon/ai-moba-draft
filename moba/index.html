@@ -834,240 +834,153 @@
 
     // ***renderHeroPlaybook
     // Optional per-hero overrides: add exact combos, skill notes, or counters as you refine mains
+    // Optional per-hero overrides: add exact combos, skill notes, or counters as you refine mains
     const HERO_GUIDES = {
-    hok: {
-      'Dun': {
-        skillGuide: {
-          s1: 'Cleave & knock-up follow-up — Use to clear waves, poke in lane, and land the second hit right after CC or a dash so enemies cannot step out.',
-          s2: 'Shield & empowered basics — Pop right before taking trade damage or diving in so the shield absorbs burst and speeds up wave/camp clear.',
-          ult: 'Long-range hook/dash stun — Use to initiate picks, cross terrain, or peel divers off your Farm/Mid carry.'
+      hok: {
+        'Dun': {
+          skills: 'Passive regenerates HP when low; S1 cleaves & knocks up on follow-up; S2 grants shield & empowered basic attacks; Ult launches a long-range hook/dash that stuns on impact.',
+          combos: ['Ult (engage/stun) → S2 (shield) → S1 (knock-up) → Basic attacks', 'S1 (poke/wave) → S2 → hold Ult as peel or secondary engage'],
+          weaknesses: ['Kited by high-range poke/DPS if Ult misses', 'Vulnerable to anti-heal and sustained tank-shredders in extended fights']
         },
-        combos: [
-          'Ult (engage/stun) → S2 (shield) → S1 (knock-up) → weave basic attacks',
-          'S1 (poke/wave) → S2 → hold Ult as peel or secondary engage'
-        ],
-        weaknesses: [
-          'Kited by high-range poke/DPS if Ult misses',
-          'Vulnerable to anti-heal and sustained tank-shredders in extended fights'
-        ]
+        'Augran': {
+          skills: 'Sustained bruiser/jungler with strong dueling, crowd control/tether mechanics, and high teamfight survivability when weaving basic attacks.',
+          combos: ['Gap-close / tether → weave empowered basics → S1/S2 sustain & control → Ult when pressured or diving backline'],
+          weaknesses: ['Heavy chain-CC before getting attacks off', 'Punished if caught out alone without cooldowns or vision']
+        },
+        'Alessio': {
+          skills: 'Mobile Farm-lane marksman with airborne/dash mobility, AoE splash/rocket pressure, and high late-game DPS.',
+          combos: ['S2 (aerial reposition/evade) → S1 (empower/poke) → Ult (finish low targets or AoE burst)'],
+          weaknesses: ['Squishy if caught by lock-down CC', 'Needs items/positioning to maximize teamfight DPS']
+        }
       },
-      'Augran': {
-        skillGuide: {
-          s1: 'Mobility/terrain & sustain tool — Use to close distance or slip away cleanly while weaving basic attacks to keep momentum.',
-          s2: 'Crowd control & empowered strikes — Use to stick onto targets, disrupt enemy combos, and sustain through skirmishes.',
-          ult: 'High-impact survival/tether ultimate — Use when diving deep or when low HP to turn a fight around rather than saving it too late.'
+      mlbb: {
+        'Fredrinn': {
+          skills: 'Tanky frontline/jungler that builds Crystal Energy from skills/damage to unleash heavy AoE taunt and high-damage Ultimate.',
+          combos: ['S2 (dash/knock-up) → S1 (poke/mark) → S3 (taunt) → Ult (high-HP finisher)'],
+          weaknesses: ['Kited by long-range poke/slows', 'Can be burst down or interrupted before landing Ult']
         },
-        combos: [
-          'S1/gap-close → weave empowered basics → S2 (CC/sustain) → Ult when pressured or diving backline'
-        ],
-        weaknesses: [
-          'Heavy chain-CC before getting attacks off',
-          'Punished if caught out alone without cooldowns or vision'
-        ]
-      },
-      'Alessio': {
-        skillGuide: {
-          s1: 'Empowered/splash shots — Use to poke safely, trim waves quickly, and hit clustered targets in teamfights.',
-          s2: 'Aerial leap/reposition — Use to dodge skillshots, hop obstacles, or create spacing when enemies dive—avoid burning it casually without vision.',
-          ult: 'Long-range/AoE finisher — Use to snipe retreating low-HP enemies or follow up team CC on grouped targets.'
+        'Gatotkaca': {
+          skills: 'High-durability tank/frontline with taunt/dash engage, enhanced sustain/counter-damage as HP drops, and wide AoE jump Ultimate.',
+          combos: ['S2 (taunt/dash) → S1 (zone/damage) → follow-up basics', 'Ult (long-range AoE slam) → S2 (lock targets) → S1'],
+          weaknesses: ['Magic/true damage and anti-heal reduce sustain value', 'Predictable if Ult is telegraphed without setup']
         },
-        combos: [
-          'S2 (aerial reposition/evade) → S1 (empower/poke) → Ult (finish low targets or AoE burst)'
-        ],
-        weaknesses: [
-          'Squishy if caught by lock-down CC',
-          'Needs items/positioning to maximize teamfight DPS'
-        ]
+        'Hirara': {
+          skills: 'High-mobility burst assassin/jungler focused on fast target access, quick combo execution, and slipping out after a pick.',
+          combos: ['Mobility/engage in → burst combo → disengage/reposition before enemy counter-CC lands'],
+          weaknesses: ['Punished hard by instant lock-down CC or anti-dive peel', 'Falls behind if early skirmishes fail']
+        }
       }
-    },
-    mlbb: {
-      'Fredrinn': {
-        skillGuide: {
-          s1: 'Line poke & Crystal Energy mark — Use to poke, contest objectives/buffs, and build stacks safely.',
-          s2: 'Dash & knock-up — Use to engage, interrupt dashes, or reposition toward the backline.',
-          s3: 'AoE taunt — Use right after S2 knock-up to force enemies to hit you while your team deals damage.',
-          ult: 'Heavy sweep finisher — Cast when your gray health/Crystal Energy is high so the burst lands for maximum damage.'
-        },
-        combos: [
-          'S2 (dash/knock-up) → S1 (poke/mark) → S3 (taunt) → Ult (high-HP finisher)'
-        ],
-        weaknesses: [
-          'Kited by long-range poke/slows',
-          'Can be burst down or interrupted before landing Ult'
-        ]
-      },
-      'Gatotkaca': {
-        skillGuide: {
-          s1: 'Zone/damage field — Drop on wave or choke points to control space and force enemies to either take damage or back off.',
-          s2: 'Dash & taunt — Aim carefully to pull priority targets or stop diving assassins; holds briefly so you can time the release.',
-          ult: 'Wide AoE leap — Use to follow up ally CC, cut off escapes, or counter-engage clumped fights from fog of war.'
-        },
-        combos: [
-          'S2 (taunt/dash) → S1 (zone/damage) → follow-up basics',
-          'Ult (long-range AoE slam) → S2 (lock targets) → S1'
-        ],
-        weaknesses: [
-          'Magic/true damage and anti-heal reduce sustain value',
-          'Predictable if Ult is telegraphed without setup'
-        ]
-      },
-      'Hirara': {
-        skillGuide: {
-          s1: 'Primary poke/combo skill — Use to clear/poke and weave into your burst rotation on isolated targets.',
-          s2: 'Mobility/evade or follow-up — Use to close gaps or dodge key enemy CC/burst.',
-          ult: 'High-impact assassin/burst ultimate — Use to pick off squishy carries or finish skirmishes cleanly, then plan your exit.'
-        },
-        combos: [
-          'Mobility/engage in → burst combo → disengage/reposition before enemy counter-CC lands'
-        ],
-        weaknesses: [
-          'Punished hard by instant lock-down CC or anti-dive peel',
-          'Falls behind if early skirmishes fail'
-        ]
-      }
-    }
-  };
-
-  function buildFallbackGuide(hero) {
-    const hasEngage = hero.tags.includes('Engage');
-    const hasMobility = hero.tags.includes('Mobility');
-    const hasBurst = hero.tags.includes('Burst');
-    const hasCC = hero.tags.includes('CC');
-    const isFrontline = hero.tags.includes('Frontline');
-
-    const s1Usage = hasBurst
-      ? `Primary poke/damage skill — Use to last-hit/trade in lane or skirmishes and set up your main combo.`
-      : isFrontline
-      ? `Core lane/skirmish skill — Use to clear waves, contest space, and apply pressure or minor control.`
-      : `Core utility/damage skill — Use consistently for wave control, poke, or setting up teammates.`;
-
-    const s2Usage = hasMobility
-      ? `Mobility / reposition / defensive tool — Use to close gaps, dodge skillshots, or escape bad trades (save a charge if expecting ganks).`
-      : hasCC
-      ? `Control / utility skill — Use to peel divers, lock down targets, or chain CC after an ally's engage.`
-      : `Secondary skill — Layer with S1 for extra damage, sustain, or spacing during trades.`;
-
-    const ultUsage = hasEngage
-      ? `Primary engage / teamfight ultimate — Look for good angles/numbers to start fights or punish overextended enemies.`
-      : hasBurst
-      ? `High-impact burst / pick ultimate — Use to finish low targets or burst priority carries once defensive tools are down.`
-      : `High-value teamfight/utility ultimate — Time around objective fights and key cooldown windows for maximum impact.`;
-
-    const hasFourthSkill =
-      hero.tags.includes('Mobility') && hero.tags.includes('Burst') && hero.tier === 'S+';
-    const s3Usage = hasFourthSkill
-      ? `Extra kit/stance/mode skill (if unlocked in kit) — Use to adapt between gap-closing, sustained pressure, or disengage as the fight shifts.`
-      : null;
-
-    const combos = [];
-    if (hasEngage && hasCC) {
-      combos.push('Initiate with primary engage/CC to lock priority targets, then layer follow-up damage with your squad.');
-    } else if (hasMobility && hasBurst) {
-      combos.push('Flank or wait for enemy cooldowns → use mobility to close gap → dump burst combo → exit/reposition.');
-    } else {
-      combos.push('Trade safely in lane/skirmishes using range/cooldowns, weave basic attacks/skills cleanly, and save defensive tools for all-ins.');
-    }
-    combos.push('In teamfights, hold key mobility or defensive abilities until enemy engage/CC is committed.');
-
-    const weaknesses = [];
-    if (isFrontline) {
-      weaknesses.push('Overextending without backline follow-up or getting shredded by sustained DPS/anti-heal.');
-    } else {
-      weaknesses.push('Getting caught out of position or hit by hard lock-down CC/dive.');
-    }
-    if (hasMobility) {
-      weaknesses.push('Heavy crowd control or suppression/roots that restrict dash/movement windows.');
-    } else {
-      weaknesses.push('High-mobility divers that bypass frontline peel to reach you.');
-    }
-
-    return {
-      skillGuide: { s1: s1Usage, s2: s2Usage, ult: ultUsage, s3: s3Usage },
-      combos,
-      weaknesses
     };
-  }
 
-  function getEnemyCounterNotes(hero, enemyHeroes) {
-    if (!enemyHeroes.length) return [];
-    const notes = [];
-    const hasHeavyCC = enemyHeroes.some((e) => e.tags.includes('CC'));
-    const hasDive = enemyHeroes.some((e) => e.tags.includes('Mobility') || e.tags.includes('Burst'));
-    const magicCount = enemyHeroes.filter((e) => e.damage === 'Magic').length;
-    const physCount = enemyHeroes.filter((e) => e.damage === 'Physical').length;
+    function buildFallbackGuide(hero) {
+      const hasEngage = hero.tags.includes('Engage');
+      const hasMobility = hero.tags.includes('Mobility');
+      const hasBurst = hero.tags.includes('Burst');
+      const hasCC = hero.tags.includes('CC');
+      const isFrontline = hero.tags.includes('Frontline');
 
-    if (hasHeavyCC && (hero.tags.includes('Mobility') || hero.tags.includes('Sustained DPS'))) {
-      notes.push('Enemy draft has strong CC—avoid leading engages alone and track key stun cooldowns first.');
+      const skillsSummary = `${hero.name} is a ${hero.damage} ${hero.lane} hero (${hero.tier} tier) built around ${hero.tags.join(', ')}. ${
+        isFrontline
+          ? 'Primary value comes from absorbing pressure, zoning space, and setting up fights.'
+          : hasBurst
+          ? 'Primary value comes from timing cooldown rotations for high-impact picks or AoE burst.'
+          : 'Primary value comes from consistent positioning, objective damage, and follow-up.'
+      }`;
+
+      const combos = [];
+      if (hasEngage && hasCC) {
+        combos.push('Initiate with primary engage/CC to lock priority targets, then layer follow-up damage with your squad.');
+      } else if (hasMobility && hasBurst) {
+        combos.push('Flank or wait for enemy cooldowns → use mobility to close gap → dump burst combo → exit/reposition.');
+      } else {
+        combos.push('Trade safely in lane/skirmishes using range/cooldowns, weave basic attacks/skills cleanly, and save defensive tools for all-ins.');
+      }
+      combos.push('In teamfights, hold key mobility or defensive abilities until enemy engage/CC is committed.');
+
+      const weaknesses = [];
+      if (isFrontline) {
+        weaknesses.push('Overextending without backline follow-up or getting shredded by sustained DPS/anti-heal.');
+      } else {
+        weaknesses.push('Getting caught out of position or hit by hard lock-down CC/dive.');
+      }
+      if (hasMobility) {
+        weaknesses.push('Heavy crowd control or suppression/roots that restrict dash/movement windows.');
+      } else {
+        weaknesses.push('High-mobility divers that bypass frontline peel to reach you.');
+      }
+
+      return { skills: skillsSummary, combos, weaknesses };
     }
-    if (hasDive && !hero.tags.includes('Frontline')) {
-      notes.push('Enemy has dive/burst threats—stay near your frontline/roam and avoid isolated side-lane push.');
+
+    function getEnemyCounterNotes(hero, enemyHeroes) {
+      if (!enemyHeroes.length) return [];
+      const notes = [];
+      const hasHeavyCC = enemyHeroes.some((e) => e.tags.includes('CC'));
+      const hasDive = enemyHeroes.some((e) => e.tags.includes('Mobility') || e.tags.includes('Burst'));
+      const magicCount = enemyHeroes.filter((e) => e.damage === 'Magic').length;
+      const physCount = enemyHeroes.filter((e) => e.damage === 'Physical').length;
+
+      if (hasHeavyCC && (hero.tags.includes('Mobility') || hero.tags.includes('Sustained DPS'))) {
+        notes.push('Enemy draft has strong CC—avoid leading engages alone and track key stun cooldowns first.');
+      }
+      if (hasDive && !hero.tags.includes('Frontline')) {
+        notes.push('Enemy has dive/burst threats—stay near your frontline/roam and avoid isolated side-lane push.');
+      }
+      if (magicCount >= 3) {
+        notes.push('Enemy skews Magic damage—consider magic defense / defensive itemization earlier.');
+      } else if (physCount >= 3) {
+        notes.push('Enemy skews Physical damage—consider physical armor / defensive itemization earlier.');
+      }
+      return notes;
     }
-    if (magicCount >= 3) {
-      notes.push('Enemy skews Magic damage—consider magic defense / defensive itemization earlier.');
-    } else if (physCount >= 3) {
-      notes.push('Enemy skews Physical damage—consider physical armor / defensive itemization earlier.');
-    }
-    return notes;
-  }
 
-  function renderYourHeroPlaybook() {
-    const out = document.getElementById('your-hero-playbook');
-    if (!out) return;
+    function renderYourHeroPlaybook() {
+      const out = document.getElementById('your-hero-playbook');
+      if (!out) return;
 
-    const lanes = LANES[state.game];
-    const youLane = lanes[state.youIndex] || lanes[0];
-    const hero = state.ally[state.youIndex];
+      const lanes = LANES[state.game];
+      const youLane = lanes[state.youIndex] || lanes[0];
+      const hero = state.ally[state.youIndex];
 
-    if (!hero) {
+      if (!hero) {
+        out.innerHTML = `
+          <div>
+            <span class="pill ally">★ YOU Slot: ${youLane} (Empty)</span>
+            <p style="color:var(--muted); margin:10px 0 0; font-size:0.9rem;">
+              Select a hero in the <strong>${youLane}</strong> slot (marked with <strong>★ YOU</strong>) to view skill focus, combos, and matchup weaknesses here.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const custom = (HERO_GUIDES[state.game] && HERO_GUIDES[state.game][hero.name]) || null;
+      const fallback = buildFallbackGuide(hero);
+      const skillsText = custom?.skills || fallback.skills;
+      const combosList = custom?.combos || fallback.combos;
+      const baseWeaknesses = custom?.weaknesses || fallback.weaknesses;
+      const enemyNotes = getEnemyCounterNotes(hero, state.enemy.filter(Boolean));
+      const allWeaknesses = [...baseWeaknesses, ...enemyNotes];
+
       out.innerHTML = `
         <div>
-          <span class="pill ally">★ YOU Slot: ${youLane} (Empty)</span>
-          <p style="color:var(--muted); margin:10px 0 0; font-size:0.9rem;">
-            Select a hero in the <strong>${youLane}</strong> slot (marked with <strong>★ YOU</strong>) to view skill usage (S1, S2, Ult, S3), combos, and matchup weaknesses here.
-          </p>
+          <span class="pill ally">★ ${hero.name} (${hero.tier} • ${hero.lane})</span>
+          <span class="pill">${hero.damage}</span>
+          <h3 style="margin: 10px 0 6px; font-size: 0.92rem;">Skills &amp; Role Breakdown</h3>
+          <p style="margin: 0; font-size: 0.9rem;">${skillsText}</p>
+        </div>
+        <div>
+          <h3 style="margin: 0 0 6px; font-size: 0.92rem;">Recommended Combos</h3>
+          <ul class="strategy-list">
+            ${combosList.map((c) => `<li>${c}</li>`).join('')}
+          </ul>
+          <h3 style="margin: 12px 0 6px; font-size: 0.92rem; color: var(--enemy);">Weaknesses &amp; Draft Counters</h3>
+          <ul class="strategy-list">
+            ${allWeaknesses.map((w) => `<li>${w}</li>`).join('')}
+          </ul>
         </div>
       `;
-      return;
     }
-
-    const custom = (HERO_GUIDES[state.game] && HERO_GUIDES[state.game][hero.name]) || null;
-    const fallback = buildFallbackGuide(hero);
-    const sg = custom?.skillGuide || fallback.skillGuide;
-    const combosList = custom?.combos || fallback.combos;
-    const baseWeaknesses = custom?.weaknesses || fallback.weaknesses;
-    const enemyNotes = getEnemyCounterNotes(hero, state.enemy.filter(Boolean));
-    const allWeaknesses = [...baseWeaknesses, ...enemyNotes];
-
-    const skillItems = [
-      sg.s1 ? `<li><strong>S1:</strong> ${sg.s1}</li>` : '',
-      sg.s2 ? `<li><strong>S2:</strong> ${sg.s2}</li>` : '',
-      sg.ult ? `<li><strong>Ult:</strong> ${sg.ult}</li>` : '',
-      sg.s3 ? `<li><strong>S3:</strong> ${sg.s3}</li>` : ''
-    ]
-      .filter(Boolean)
-      .join('');
-
-    out.innerHTML = `
-      <div>
-        <span class="pill ally">★ ${hero.name} (${hero.tier} • ${hero.lane})</span>
-        <span class="pill">${hero.damage}</span>
-        <h3 style="margin: 10px 0 6px; font-size: 0.92rem;">Skills &amp; How to Use Them</h3>
-        <ul class="strategy-list">
-          ${skillItems}
-        </ul>
-      </div>
-      <div>
-        <h3 style="margin: 0 0 6px; font-size: 0.92rem;">Recommended Combos</h3>
-        <ul class="strategy-list">
-          ${combosList.map((c) => `<li>${c}</li>`).join('')}
-        </ul>
-        <h3 style="margin: 12px 0 6px; font-size: 0.92rem; color: var(--enemy);">Weaknesses &amp; Draft Counters</h3>
-        <ul class="strategy-list">
-          ${allWeaknesses.map((w) => `<li>${w}</li>`).join('')}
-        </ul>
-      </div>
-    `;
-  } 
     //*************************************
 
     function renderAll() {

@@ -837,27 +837,53 @@
       const allyHeroes = state.ally.filter(Boolean);
       const enemyHeroes = state.enemy.filter(Boolean);
 
-      const allyFrontline = allyHeroes.filter((h) => h.tags.includes('Frontline')).length;
-      const enemyEngage = enemyHeroes.filter((h) => h.tags.includes('Engage') || h.tags.includes('Mobility')).length;
+      const allyFrontliners = allyHeroes.filter((h) => h.tags.includes('Frontline'));
+      const allyBackliners = allyHeroes.filter(
+        (h) => h.tags.includes('Sustained DPS') || h.tags.includes('Burst')
+      );
+      const enemyThreatHeroes = enemyHeroes.filter(
+        (h) => h.tags.includes('Engage') || h.tags.includes('Mobility') || h.tags.includes('Burst')
+      );
+
+      const frontlineNames = allyFrontliners.map((h) => `<strong>${h.name}</strong>`).join(', ');
+      const backlineNames = allyBackliners.map((h) => `<strong>${h.name}</strong>`).join(', ');
+      const enemyThreatNames = enemyThreatHeroes.map((h) => `<strong>${h.name}</strong>`).join(', ');
 
       const candidates = roster
         .filter((h) => !picked.has(h.name.toLowerCase()))
         .map((h) => {
           let score = h.tier === 'S+' ? 35 : h.tier === 'S' ? 25 : h.tier === 'A' ? 15 : 8;
           if (h.lane.toLowerCase() === youLane.toLowerCase()) score += 25;
-          if (allyFrontline === 0 && h.tags.includes('Frontline')) score += 18;
-          if (enemyEngage >= 2 && h.tags.includes('CC')) score += 14;
+          if (allyFrontliners.length === 0 && h.tags.includes('Frontline')) score += 18;
+          if (enemyThreatHeroes.length >= 2 && h.tags.includes('CC')) score += 14;
           return { hero: h, score };
         })
         .sort((a, b) => b.score - a.score)
         .slice(0, 3);
 
+      const engageAdvice =
+        allyFrontliners.length > 0
+          ? `Let ${frontlineNames} absorb initial cooldowns${
+              backlineNames ? ` before committing ${backlineNames}` : ' before committing backline DPS'
+            }.`
+          : `Draft lacks a dedicated frontline—avoid prolonged front-to-back brawls and look for flanks or picks${
+              backlineNames ? ` around ${backlineNames}` : ''
+            }.`;
+
+      const targetAdvice = enemyThreatNames
+        ? `Watch dive/engage threats from ${enemyThreatNames}, isolate enemy backline damage/control, and punish overextended divers once their mobility is spent.`
+        : 'Isolate enemy backline damage/control and punish overextended targets once their key cooldowns are spent.';
+
       const out = document.getElementById('strategy-output');
       out.innerHTML = `
         <div>
           <span class="pill ally">Your Role: ${youLane}</span>
-          <span class="pill">Ally Frontline: ${allyFrontline}</span>
-          <span class="pill enemy">Enemy Engage/Dive: ${enemyEngage}</span>
+          <span class="pill">Ally Frontline (${allyFrontliners.length}): ${
+            allyFrontliners.map((h) => h.name).join(', ') || 'None'
+          }</span>
+          <span class="pill enemy">Enemy Engage/Dive (${enemyThreatHeroes.length}): ${
+            enemyThreatHeroes.map((h) => h.name).join(', ') || 'None'
+          }</span>
           <h3 style="margin: 10px 0 6px; font-size: 0.92rem;">Top Pick Suggestions</h3>
           <ul class="strategy-list">
             ${
@@ -876,12 +902,8 @@
         <div>
           <h3 style="margin: 0 0 6px; font-size: 0.92rem;">Teamfight Execution Plan</h3>
           <ul class="strategy-list">
-            <li><strong>Engage &amp; Frontline:</strong> ${
-              allyFrontline > 0
-                ? 'Let your frontline absorb initial cooldowns before committing backline DPS.'
-                : 'Draft lacks a dedicated frontline—avoid prolonged front-to-back brawls and look for flanks or picks.'
-            }</li>
-            <li><strong>Target Priority:</strong> Isolate enemy backline damage/control and punish overextended divers once their mobility is spent.</li>
+            <li><strong>Engage &amp; Frontline:</strong> ${engageAdvice}</li>
+            <li><strong>Target Priority:</strong> ${targetAdvice}</li>
             <li><strong>Objective Control:</strong> Contest neutral objectives only when numbers or vision are favorable, avoiding blind face-checks.</li>
           </ul>
         </div>

@@ -191,6 +191,45 @@
     ul.strategy-list { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
     ul.strategy-list li { margin-bottom: 6px; }
 
+    .footer-cta-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid var(--border);
+    }
+    .footer-cta-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .footer-cta-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .footer-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--ally-soft, rgba(34, 211, 238, 0.14));
+      border: 1px solid var(--ally, #22d3ee);
+      color: var(--ally, #22d3ee);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .footer-cta-link:hover {
+      text-decoration: none;
+      filter: brightness(1.08);
+    }
+
     /* Standardized Fork Footer */
     .app-footer {
       max-width: 1280px;
@@ -270,6 +309,16 @@
   </main>
 
   <footer class="app-footer">
+    <div class="footer-cta-banner">
+      <div>
+        <div class="footer-cta-title">Want to have your own site?</div>
+        <div class="footer-cta-sub">Launch a fast, modern presence with CABS ITC right here or at CABSITC.com.</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="footer-cta-link" href="../cabsitc/">Visit /cabsitc →</a>
+        <a class="footer-cta-link" href="https://cabsitc.com/" target="_blank" rel="noopener noreferrer">CABSITC.com</a>
+      </div>
+    </div>
     <span>Powered by <a href="https://saan.app" target="_blank" rel="noopener noreferrer">Saan.App</a></span>
     <span>ai.saan.app • Multi-Tool Suite</span>
   </footer>

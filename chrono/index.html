@@ -11,15 +11,18 @@
       --panel: #131b33;
       --panel-2: #192444;
       --border: #283763;
+      --border-strong: rgba(34, 211, 238, 0.45);
       --text: #eef3ff;
       --muted: #95a5c6;
       --ally: #22d3ee;
+      --accent: var(--ally);
       --ally-soft: rgba(34, 211, 238, 0.14);
       --enemy: #fb7185;
       --enemy-soft: rgba(251, 113, 133, 0.14);
       --gold: #fbbf24;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
+      --radius-md: 12px;
     }
     * { box-sizing: border-box; }
     body {
@@ -350,6 +353,34 @@
     }
     #ring-banner.active { display: flex; }
 
+    .container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .site-footer .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font: inherit;
+      font-weight: 700;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel-2);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .site-footer .btn:hover { transform: translateY(-1px); }
+    .site-footer a.btn-primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--ally), #0891b2);
+      color: #04101c;
+    }
+    .site-footer a.btn-primary:hover { filter: brightness(1.06); }
+
     /* Footer + Catchy Launch CTA + Standardized Fork Footer */
     footer.site-footer {
       margin-top: auto;
@@ -595,13 +626,13 @@
   <footer class="site-footer">
     <div class="container">
       <!-- Catchy Subpage Launch CTA -->
-      <!-- <div class="footer-cta-banner">
+      <div class="footer-cta-banner">
         <div>
           <div class="footer-cta-title">Want your own site or custom web tool built fast?</div>
           <div class="footer-cta-sub">Launch with <a href="../cabsitc/#contact" style="color:var(--accent); font-weight:700;">ai.saan.app/cabsitc</a> or visit <a href="https://cabsitc.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700;">CABSITC.com</a>!</div>
         </div>
         <a href="../cabsitc/#contact" class="btn btn-primary">Launch Your Site →</a>
-      </div> -->
+      </div>
 
       <!-- Standardized ai.saan.app Footer -->
       <div class="app-footer">
